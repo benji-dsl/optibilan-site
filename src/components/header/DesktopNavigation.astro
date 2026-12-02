@@ -96,7 +96,7 @@ const mains = mainLinks(locale);
 
 <div class="hidden md:flex items-center gap-2">
   <LanguageSwitcher class="mr-1" />
-  <a href="https://app.optibilan.com/login" class="btn-header-secondary" aria-label={d.nav.login}>
+  <a href={`https://app.optibilan.com/login?lang=${locale}`} class="btn-header-secondary" aria-label={d.nav.login}>
     <Icon name="user" class="w-5 h-5" />
   </a>
   <a href={lp('/pricing/')} class="btn-header-primary" aria-label={d.nav.join}>

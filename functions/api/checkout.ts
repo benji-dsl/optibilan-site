@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import { checkoutError } from '../../src/lib/checkout-language.ts';
 import { normaliseBetaCode, validateBetaPromotion } from '../../src/lib/beta-promotion.ts';
 
 const PLAN_PRICES = {
@@ -25,6 +26,7 @@ const VAT_RATES: Record<string, number> = {
   NL: 0.21,
   OTHER: 0.2,
   NON_EU: 0,
+  US: 0,
 };
 
 const TRIAL_DAYS = 30;
@@ -51,8 +53,9 @@ async function claimToken(key: string, requestId: string) {
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', signingKey, new TextEncoder().encode(`optibilan-checkout:${requestId}`)))].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
-function checkoutResult(subscription: Stripe.Subscription, token: string) {
+function checkoutResult(subscription: Stripe.Subscription, token: string, locale: 'fr' | 'en') {
   const target = new URL('https://app.optibilan.com/inscription');
+  target.searchParams.set('lang', locale);
   target.searchParams.set('subscription', subscription.id);
   target.searchParams.set('token', token);
   const setup = subscription.pending_setup_intent;
@@ -83,8 +86,11 @@ export async function onRequestPost({
   request: Request;
   env: { STRIPE_SECRET_KEY: string; [key: string]: string | undefined };
 }) {
+  let locale: 'fr' | 'en' = 'fr';
+  const reply = (data: { error: string }, status: number) => json({ ...data, error: checkoutError(data.error, locale) }, status);
   try {
     const body = (await request.json()) as {
+      locale?: string;
       plan?: string;
       billing?: string;
       email?: string;
@@ -98,47 +104,48 @@ export async function onRequestPost({
       requestId?: string;
     };
 
+    locale = body.locale === 'en' ? 'en' : 'fr';
     const plan = (body.plan || '').toUpperCase();
     const billing = (body.billing || 'monthly') as Billing;
-    if (!VALID_BILLING.has(billing)) return json({ error: 'Périodicité invalide' }, 400);
+    if (!VALID_BILLING.has(billing)) return reply({ error: 'Périodicité invalide' }, 400);
 
-    if (!VALID_PLANS.has(plan)) return json({ error: 'Plan invalide' }, 400);
+    if (!VALID_PLANS.has(plan)) return reply({ error: 'Plan invalide' }, 400);
     const email = (body.email || '').trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Email invalide' }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply({ error: 'Email invalide' }, 400);
     const firstName = (body.firstName || '').trim();
     const lastName = (body.lastName || '').trim();
-    if (!firstName || !lastName) return json({ error: 'Prénom et nom requis' }, 400);
+    if (!firstName || !lastName) return reply({ error: 'Prénom et nom requis' }, 400);
     const country = (body.country || '').trim();
-    if (!Object.hasOwn(VAT_RATES, country)) return json({ error: 'Pays de facturation invalide' }, 400);
+    if (!Object.hasOwn(VAT_RATES, country)) return reply({ error: 'Pays de facturation invalide' }, 400);
     const vatNumber = (body.vatNumber || '').trim();
     const address = (body.address || '').trim();
     const paymentMethodId = (body.paymentMethodId || '').trim();
     if (!paymentMethodId || !paymentMethodId.startsWith('pm_')) {
-      return json({ error: 'Carte bancaire invalide' }, 400);
+      return reply({ error: 'Carte bancaire invalide' }, 400);
     }
 
     let promoCode: string;
     try {
       promoCode = normaliseBetaCode(body.promoCode, billing);
     } catch (error) {
-      return json({ error: (error as Error).message }, 400);
+      return reply({ error: (error as Error).message }, 400);
     }
-    if (typeof body.requestId !== 'string' || !/^[a-f0-9-]{36}$/.test(body.requestId)) return json({ error: 'Identifiant de tentative manquant. Rechargez la page.' }, 400);
+    if (typeof body.requestId !== 'string' || !/^[a-f0-9-]{36}$/.test(body.requestId)) return reply({ error: 'Identifiant de tentative manquant. Rechargez la page.' }, 400);
     const token = await claimToken(env.STRIPE_SECRET_KEY, body.requestId);
     const tokenHash = await digest(token);
     const stripe = new Stripe(env.STRIPE_SECRET_KEY);
     const priceKey = `${plan}_${billing === 'monthly' ? 'MONTHLY' : 'YEARLY'}`;
     const configuredPrice = env[`STRIPE_PRICE_${priceKey}`] || (env.STRIPE_SECRET_KEY.includes('_live_') ? LIVE_PRICES[priceKey] : undefined);
-    if (!configuredPrice) return json({error: 'Cette offre est momentanément indisponible.'}, 503);
+    if (!configuredPrice) return reply({error: 'Cette offre est momentanément indisponible.'}, 503);
     const price = await stripe.prices.retrieve(configuredPrice);
     if (!price.active || price.currency !== 'eur' || price.unit_amount !== PLAN_PRICES[plan as Plan][billing]*100 ||
         price.recurring?.interval !== (billing === 'monthly' ? 'month' : 'year') || price.recurring.interval_count !== 1 || !['exclusive', 'unspecified'].includes(price.tax_behavior)) {
-      return json({error: 'Cette offre est momentanément indisponible.'}, 503);
+      return reply({error: 'Cette offre est momentanément indisponible.'}, 503);
     }
     for await (const existing of stripe.customers.list({email, limit:100})) {
       for await (const previous of stripe.subscriptions.list({customer:existing.id, status:'all', limit:100, expand:['data.pending_setup_intent']})) {
-        if (previous.metadata.checkoutClaimHash === tokenHash && ['active','trialing'].includes(previous.status)) return checkoutResult(previous, token);
-        if (promoCode || !['canceled','incomplete_expired'].includes(previous.status)) return json({error: 'Un abonnement existe déjà pour cette adresse. Connectez-vous ou contactez contact@optibilan.com.'}, 409);
+        if (previous.metadata.checkoutClaimHash === tokenHash && ['active','trialing'].includes(previous.status)) return checkoutResult(previous, token, locale);
+        if (promoCode || !['canceled','incomplete_expired'].includes(previous.status)) return reply({error: 'Un abonnement existe déjà pour cette adresse. Connectez-vous ou contactez contact@optibilan.com.'}, 409);
       }
     }
     // Pas d'abonnement neuf pour un compte déjà créé : son offre se gère dans l'app.
@@ -147,8 +154,8 @@ export async function onRequestPost({
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email}),
         signal:AbortSignal.timeout(10000),
       });
-      if (!eligibility.ok) return json({error:'La vérification du compte est indisponible. Réessayez plus tard.'},503);
-      if (!(await eligibility.json() as {eligible?:boolean}).eligible) return json({error:'Un espace existe déjà avec cette adresse. Connectez-vous pour gérer votre abonnement.'},409);
+      if (!eligibility.ok) return reply({error:'La vérification du compte est indisponible. Réessayez plus tard.'},503);
+      if (!(await eligibility.json() as {eligible?:boolean}).eligible) return reply({error:'Un espace existe déjà avec cette adresse. Connectez-vous pour gérer votre abonnement.'},409);
     }
     let promotionId: string | undefined;
     if (promoCode) {
@@ -159,7 +166,7 @@ export async function onRequestPost({
       try {
         validateBetaPromotion(promotions.data[0]);
       } catch (error) {
-        return json({ error: (error as Error).message }, 400);
+        return reply({ error: (error as Error).message }, 400);
       }
       promotionId = promotions.data[0].id;
 
@@ -207,9 +214,9 @@ export async function onRequestPost({
       expand: ['pending_setup_intent'],
     }, {idempotencyKey: `signup-subscription-${customer.id}`});
 
-    return checkoutResult(subscription, token);
+    return checkoutResult(subscription, token, locale);
   } catch (error) {
     console.error('Stripe checkout error:', error);
-    return json({ error: 'La confirmation de votre inscription a échoué. Contactez contact@optibilan.com avant de réessayer.' }, 500);
+    return reply({ error: 'La confirmation de votre inscription a échoué. Contactez contact@optibilan.com avant de réessayer.' }, 500);
   }
 }

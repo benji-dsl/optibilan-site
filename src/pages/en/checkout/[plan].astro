@@ -4,6 +4,9 @@ import { getPlanDetails } from '@/lib/plans';
 import { COUNTRIES, EU_CODES, EU_VAT_RATES } from '@/lib/countries';
 import { localizePath } from '@/i18n/config';
 
+const countryNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const englishCountries = COUNTRIES.map(c => ({ ...c, name: countryNames.of(c.code) || c.name })).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
 const lp = (href: string) => localizePath(href, 'en');
 
 export async function getStaticPaths() {
@@ -201,7 +204,7 @@ const breadcrumbJsonLd = {
                     <label for="country" class="mb-1.5 block text-sm font-medium text-encre">Billing country</label>
                     <select id="country" name="country" required class="checkout-input">
                       <option value="">Select a country</option>
-                      {COUNTRIES.map((c) => (
+                      {englishCountries.map((c) => (
                         <option value={c.code}>{c.name}</option>
                       ))}
                     </select>
@@ -257,7 +260,7 @@ const breadcrumbJsonLd = {
               <section aria-labelledby="promo-title">
                 <label id="promo-title" for="promoCode" class="block text-sm font-medium text-encre mb-2">Promotion code (optional)</label>
                 <input id="promoCode" name="promoCode" type="text" autocomplete="off" maxlength="40" class="checkout-input" aria-describedby="promo-help" />
-                <p id="promo-help" class="mt-2 text-xs text-muted-light">BETA3MOIS: three months free on monthly subscriptions, for first-time users. Limited to 20 redemptions. This replaces the standard 30-day trial.</p>
+                <p id="promo-help" class="mt-2 text-xs text-muted-light">BETA3MOIS: three months free on monthly subscriptions, for first-time users. 18 new places; 2 places reserved for earlier invitations. This replaces the standard 30-day trial.</p>
               </section>
 
               <section aria-labelledby="final-title">
@@ -446,7 +449,7 @@ const breadcrumbJsonLd = {
       state.vatRates = cfg.vatRates || {};
       if (!cfg.publishableKey) throw new Error('Payment temporarily unavailable. Try again in a moment.');
       const StripeApi = await loadStripe();
-      stripe = StripeApi(cfg.publishableKey);
+      stripe = StripeApi(cfg.publishableKey, { locale: 'en' });
       cardElement = stripe.elements().create('card', {
         hidePostalCode: true,
         style: {
@@ -553,6 +556,7 @@ const breadcrumbJsonLd = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           plan,
+          locale: 'en',
           billing: state.billing,
           email,
           firstName,
