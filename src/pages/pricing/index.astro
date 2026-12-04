@@ -20,7 +20,7 @@ const faqs = [
   { q: 'Puis-je tester avant de m\'engager ?', a: 'Oui. 30 jours gratuits, toutes fonctionnalités de l\'offre choisie. Créez votre cabinet, invitez des coachs, testez l\'espace des personnes.' },
   { q: 'Y a-t-il des frais cachés ?', a: 'Non. Le prix affiché = prix payé. Seule la TVA s\'ajoute pour les assujettis. Stripe prend sa commission (1,4% + 0,25€ EU) sur les paiements des personnes que vous suivez si vous activez le paiement intégré.' },
   { q: 'Qu\'est-ce qui est inclus dans le support "dédié + SLA" (Cabinet) ?', a: 'Support email + Slack partagé + téléphone/visio dédié. Temps de réponse <4h ouvrées. Maintenance corrective et évolutive incluse. Nouvelles versions déployées sans interruption (blue/green). Changelog public.' },
-  { q: 'L\'API REST est-elle documentée ?', a: 'Oui. OpenAPI 3.1 complète (Swagger/Redoc), exemples cURL/Node/Python, sandbox de test. Clés API scopées (clients:read, checkins:write, cron, health:sync...). Rate limit : 120 req/min (Studio), sans limite pratique (Cabinet). Webhooks HMAC signés, retry exponentiel, idempotence via externalId.' },
+  { q: 'L\'API REST est-elle documentée ?', a: 'Oui. OpenAPI 3.1 complète (Swagger/Redoc), exemples cURL/Node/Python, sandbox de test. Clés API scopées (clients:read, checkins:write, cron, health:sync...). Rate limit : 120 req/min (Cabinet). Webhooks HMAC signés, retry exponentiel, idempotence via externalId.' },
 ];
 
 const breadcrumbJsonLd = {
@@ -107,8 +107,8 @@ const faqJsonLd = {
             <tbody class="divide-y divide-encre/10">
               {[
                 { category: 'Général', rows: [
-                  { feature: 'Personnes max', solo: '30', studio: '150', cabinet: 'Illimité' },
-                  { feature: 'Accès staff (coach/admin)', solo: '1', studio: '5', cabinet: 'Illimité' },
+                  { feature: 'Personnes max', solo: '30', studio: '100', cabinet: 'Illimité' },
+                  { feature: 'Accès staff (coach/admin)', solo: '2', studio: '6', cabinet: 'Illimité' },
                   { feature: 'Marque blanche', solo: 'Non', studio: 'Avancée', cabinet: 'Totale' },
                   { feature: 'Domaine personnalisé', solo: 'Non', studio: 'Oui', cabinet: 'Oui' },
                   { feature: 'Support', solo: 'Email', studio: 'Prioritaire', cabinet: 'Dédié + SLA' },
@@ -124,12 +124,12 @@ const faqJsonLd = {
                   { feature: 'Appels planifiés & agenda ICS', solo: '✓', studio: '✓', cabinet: '✓' },
                 ]},
                 { category: 'IA & Automatisation', rows: [
-                  { feature: 'Assistant IA (messages/mois)', solo: '1 000', studio: '5 000', cabinet: '20 000' },
+                  { feature: 'Assistant IA (messages/mois)', solo: '1 500', studio: '5 000', cabinet: '15 000' },
                   { feature: 'Prompting personnalisé par cabinet', solo: '✓', studio: '✓', cabinet: '✓' },
                   { feature: 'Lecture prises de sang / biomarqueurs', solo: '✓', studio: '✓', cabinet: '✓' },
                 ]},
                 { category: 'Technique & Intégrations', rows: [
-                  { feature: 'API REST (OpenAPI)', solo: 'Non', studio: '120 req/min', cabinet: 'Sans limite pratique' },
+                  { feature: 'API REST (OpenAPI)', solo: 'Non', studio: 'Non', cabinet: '120 req/min' },
                   { feature: 'Webhooks signés HMAC', solo: 'Non', studio: '✓', cabinet: '✓' },
                   { feature: 'Sync santé (Apple Health, Oura...)', solo: '✓', studio: '✓', cabinet: '✓' },
                   { feature: 'Calendrier ICS partagé', solo: '✓', studio: '✓', cabinet: '✓' },

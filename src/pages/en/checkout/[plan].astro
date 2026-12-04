@@ -24,26 +24,26 @@ const selectedPlan = validPlans.includes(plan?.toUpperCase() as Plan)
   : null;
 const planDetails = selectedPlan ? getPlanDetails(selectedPlan) : null;
 const savingsYearly = planDetails ? planDetails.priceMonthly * 12 - planDetails.priceYearly : 0;
+const initialBilling = Astro.url.searchParams.get('billing') === 'yearly' ? 'yearly' : 'monthly';
 
 // English feature labels, mirroring src/lib/plans.ts (prices and plan ids stay untouched).
 const planFeaturesEn: Record<Plan, string[]> = {
   SOLO: [
     'Up to 30 clients',
-    '1 practitioner seat',
+    '2 team seats, admin included',
     'Check-ins & progress',
     'Journal & photos',
     'Nutrition & training',
-    'AI assistant (1,000 messages/month)',
+    'AI assistant (1,500 messages/month)',
     'Data export',
     'Email support',
   ],
   STUDIO: [
-    'Up to 150 clients',
-    'Up to 5 staff seats',
+    'Up to 100 clients',
+    '6 team seats, admin included',
     'Mental preparation & health',
     'Nutrition/training templates',
     'AI assistant (5,000 messages/month)',
-    'REST API (120 req/min)',
     'Webhooks + Slack',
     'Advanced white label',
     'Priority support',
@@ -52,8 +52,8 @@ const planFeaturesEn: Record<Plan, string[]> = {
     'Unlimited clients',
     'Unlimited staff seats',
     'Multi-specialty (coach / mental / diet)',
-    'AI assistant (20,000 messages/month)',
-    'API with no practical limit',
+    'AI assistant (15,000 messages/month)',
+    'REST API (120 req/min)',
     'SSO / SAML (coming soon)',
     'Full audit trail',
     'SLA & dedicated support',
@@ -135,8 +135,8 @@ const breadcrumbJsonLd = {
               <section class="mt-6" aria-labelledby="choice-title">
                 <h2 id="choice-title" class="text-xs font-semibold uppercase tracking-wider text-muted-light">Subscription options</h2>
                 <div class="mt-3 grid gap-3">
-                  <label class="plan-option is-selected" data-billing="monthly">
-                    <input type="radio" name="billing" value="monthly" class="sr-only" checked />
+                  <label class={`plan-option${initialBilling === 'monthly' ? ' is-selected' : ''}`} data-billing="monthly">
+                    <input type="radio" name="billing" value="monthly" class="sr-only" checked={initialBilling === 'monthly'} />
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <div class="font-semibold text-encre">Monthly</div>
@@ -146,8 +146,8 @@ const breadcrumbJsonLd = {
                       <span class="plan-dot" aria-hidden="true"></span>
                     </div>
                   </label>
-                  <label class="plan-option" data-billing="yearly">
-                    <input type="radio" name="billing" value="yearly" class="sr-only" />
+                  <label class={`plan-option${initialBilling === 'yearly' ? ' is-selected' : ''}`} data-billing="yearly">
+                    <input type="radio" name="billing" value="yearly" class="sr-only" checked={initialBilling === 'yearly'} />
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <div class="flex items-center gap-2">
@@ -360,7 +360,7 @@ const breadcrumbJsonLd = {
   const $ = (id) => document.getElementById(id);
 
   const state = {
-    billing: 'monthly',
+    billing: initialBilling,
     country: '',
     vatNumber: '',
     vatRates: {},
@@ -478,6 +478,16 @@ const breadcrumbJsonLd = {
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    const requested = new URLSearchParams(window.location.search).get('billing');
+    if (requested === 'monthly' || requested === 'yearly') {
+      state.billing = requested;
+      document.querySelectorAll('.plan-option').forEach((option) => {
+        const active = option.dataset.billing === requested;
+        option.classList.toggle('is-selected', active);
+        const input = option.querySelector('input');
+        if (input) input.checked = active;
+      });
+    }
     $('promoCode').addEventListener('input', renderRecap);
     initPayment();
     renderRecap();

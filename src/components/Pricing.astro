@@ -37,15 +37,15 @@ const PLANS = {
       priceYearly: 490,
       features: [
         `Jusqu'à 30 personnes`,
-        '1 accès professionnel',
+        '2 accès équipe, administrateur compris',
         'Bilans, photos, journal',
         'Nutrition & sport',
-        'Assistant IA (1 000 msg/mois)',
+        'Assistant IA (1 500 msg/mois)',
         'Export RGPD',
         'Support email',
       ],
-      cta: { href: '/checkout/solo/', label: 'Démarrer gratuitement' },
-      limits: { clients: 30, staff: 1, aiMessages: 1000, api: false, whiteLabel: false },
+      cta: { href: '/checkout/solo/', label: 'Choisir cette offre' },
+      limits: { clients: 30, staff: 2, aiMessages: 1500, api: false, whiteLabel: false },
     },
     {
       name: 'Studio',
@@ -53,19 +53,18 @@ const PLANS = {
       priceMonthly: 99,
       priceYearly: 990,
       features: [
-        `Jusqu'à 150 personnes`,
-        `Jusqu'à 5 accès staff`,
+        `Jusqu'à 100 personnes`,
+        '6 accès équipe, administrateur compris',
         'Prépa mentale & santé',
         'Templates nutrition/sport',
         'Assistant IA (5 000 msg/mois)',
-        'API REST (120 req/min)',
         'Webhooks + Slack',
         'Marque blanche avancée',
         'Support prioritaire',
       ],
-      cta: { href: '/checkout/studio/', label: 'Démarrer gratuitement' },
+      cta: { href: '/checkout/studio/', label: 'Choisir cette offre' },
       popular: true,
-      limits: { clients: 150, staff: 5, aiMessages: 5000, api: true, whiteLabel: true },
+      limits: { clients: 100, staff: 6, aiMessages: 5000, api: false, whiteLabel: true },
     },
     {
       name: 'Cabinet',
@@ -76,15 +75,15 @@ const PLANS = {
         'Personnes illimitées',
         'Accès staff illimités',
         'Multi-spécialités (coach/mental/diet)',
-        'Assistant IA (20 000 msg/mois)',
-        'API sans limite pratique',
+        'Assistant IA (15 000 msg/mois)',
+        'API REST (120 req/min)',
         'SSO / SAML (bientôt)',
         'Audit trail complet',
         'SLA & support dédié',
         'Onboarding équipe offert',
       ],
-      cta: { href: '/checkout/cabinet/', label: 'Démarrer gratuitement' },
-      limits: { clients: 'illimité', staff: 'illimité', aiMessages: 20000, api: true, whiteLabel: true },
+      cta: { href: '/checkout/cabinet/', label: 'Choisir cette offre' },
+      limits: { clients: 'illimité', staff: 'illimité', aiMessages: 15000, api: true, whiteLabel: true },
     },
   ],
   en: [
@@ -95,15 +94,15 @@ const PLANS = {
       priceYearly: 490,
       features: [
         'Up to 30 clients',
-        '1 coach seat (you)',
+        '2 team seats, admin included',
         'Check-ins, photos, journal',
         'Nutrition & training',
-        'AI assistant (1,000 msg/month)',
+        'AI assistant (1,500 msg/month)',
         'GDPR export',
         'Email support',
       ],
-      cta: { href: '/checkout/solo/', label: 'Start for free' },
-      limits: { clients: 30, staff: 1, aiMessages: 1000, api: false, whiteLabel: false },
+      cta: { href: '/checkout/solo/', label: 'Choose this plan' },
+      limits: { clients: 30, staff: 2, aiMessages: 1500, api: false, whiteLabel: false },
     },
     {
       name: 'Studio',
@@ -111,19 +110,18 @@ const PLANS = {
       priceMonthly: 99,
       priceYearly: 990,
       features: [
-        'Up to 150 clients',
-        'Up to 5 staff seats',
+        'Up to 100 clients',
+        '6 team seats, admin included',
         'Mental preparation & health',
         'Nutrition/training templates',
         'AI assistant (5,000 msg/month)',
-        'REST API (120 req/min)',
         'Webhooks + Slack',
         'Advanced white label',
         'Priority support',
       ],
-      cta: { href: '/checkout/studio/', label: 'Start for free' },
+      cta: { href: '/checkout/studio/', label: 'Choose this plan' },
       popular: true,
-      limits: { clients: 150, staff: 5, aiMessages: 5000, api: true, whiteLabel: true },
+      limits: { clients: 100, staff: 6, aiMessages: 5000, api: false, whiteLabel: true },
     },
     {
       name: 'Cabinet',
@@ -134,15 +132,15 @@ const PLANS = {
         'Unlimited clients',
         'Unlimited staff seats',
         'Multi-specialty (coach/mental/diet)',
-        'AI assistant (20,000 msg/month)',
-        'API with no practical limit',
+        'AI assistant (15,000 msg/month)',
+        'REST API (120 req/min)',
         'SSO / SAML (coming soon)',
         'Full audit trail',
         'SLA & dedicated support',
         'Team onboarding included',
       ],
-      cta: { href: '/checkout/cabinet/', label: 'Start for free' },
-      limits: { clients: 'illimité', staff: 'illimité', aiMessages: 20000, api: true, whiteLabel: true },
+      cta: { href: '/checkout/cabinet/', label: 'Choose this plan' },
+      limits: { clients: 'illimité', staff: 'illimité', aiMessages: 15000, api: true, whiteLabel: true },
     },
   ],
 };
@@ -223,7 +221,7 @@ const lp = (href: string) => localizePath(href, locale);
             </ul>
           </div>
 
-          <a href={lp(plan.cta.href)} class="btn-primary w-full group py-3 px-5 mt-auto text-base font-semibold rounded-xl transition-all duration-200">
+          <a href={lp(plan.cta.href)} data-plan-cta={lp(plan.cta.href)} class="btn-primary w-full group py-3 px-5 mt-auto text-base font-semibold rounded-xl transition-all duration-200">
             {plan.cta.label}
             <Icon name="arrowRight" class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1 inline-block" />
           </a>
@@ -242,8 +240,17 @@ const lp = (href: string) => localizePath(href, locale);
   const yearlyPrices = document.querySelectorAll('[data-yearly]');
   const yearlyNotes = document.querySelectorAll('[data-yearly-note]');
 
+  const ctaLinks = document.querySelectorAll('[data-plan-cta]');
+
   function setPeriod(period) {
     const isYearly = period === 'yearly';
+    // La périodicité choisie ici doit suivre jusqu'au paiement : sans ce
+    // paramètre, passer en Annuel puis cliquer ouvrait un checkout Mensuel.
+    ctaLinks.forEach((link) => {
+      const url = new URL(link.dataset.planCta, window.location.origin);
+      url.searchParams.set('billing', period);
+      link.setAttribute('href', url.pathname + url.search + url.hash);
+    });
     monthlyBtn?.classList.toggle('bg-bleu-lecture', !isYearly);
     monthlyBtn?.classList.toggle('text-craie', !isYearly);
     monthlyBtn?.classList.toggle('shadow-sm', !isYearly);

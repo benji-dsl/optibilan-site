@@ -18,6 +18,9 @@ const selectedPlan = validPlans.includes(plan?.toUpperCase() as Plan)
   : null;
 const planDetails = selectedPlan ? getPlanDetails(selectedPlan) : null;
 const savingsYearly = planDetails ? planDetails.priceMonthly * 12 - planDetails.priceYearly : 0;
+// La périodicité choisie sur la page des tarifs suit jusqu'au paiement : le
+// basculement Annuel ne doit pas retomber sur Mensuel en changeant de page.
+const initialBilling = Astro.url.searchParams.get('billing') === 'yearly' ? 'yearly' : 'monthly';
 
 const pageTitle = selectedPlan
   ? `Commencez avec Optibilan - Offre ${planDetails!.name}`
@@ -69,7 +72,7 @@ const breadcrumbJsonLd = {
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <h1 id="checkout-title" class="font-display text-2xl font-bold text-encre">Optibilan {planDetails.name}</h1>
-                  <p class="mt-1 text-body-light">Pour les professionnels indépendants</p>
+                  <p class="mt-1 text-body-light">{planDetails.tagline}</p>
                 </div>
               </div>
 
@@ -90,8 +93,8 @@ const breadcrumbJsonLd = {
               <section class="mt-6" aria-labelledby="choice-title">
                 <h2 id="choice-title" class="text-xs font-semibold uppercase tracking-wider text-muted-light">Choix de l'abonnement</h2>
                 <div class="mt-3 grid gap-3">
-                  <label class="plan-option is-selected" data-billing="monthly">
-                    <input type="radio" name="billing" value="monthly" class="sr-only" checked />
+                  <label class={`plan-option${initialBilling === 'monthly' ? ' is-selected' : ''}`} data-billing="monthly">
+                    <input type="radio" name="billing" value="monthly" class="sr-only" checked={initialBilling === 'monthly'} />
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <div class="font-semibold text-encre">Mensuel</div>
@@ -101,8 +104,8 @@ const breadcrumbJsonLd = {
                       <span class="plan-dot" aria-hidden="true"></span>
                     </div>
                   </label>
-                  <label class="plan-option" data-billing="yearly">
-                    <input type="radio" name="billing" value="yearly" class="sr-only" />
+                  <label class={`plan-option${initialBilling === 'yearly' ? ' is-selected' : ''}`} data-billing="yearly">
+                    <input type="radio" name="billing" value="yearly" class="sr-only" checked={initialBilling === 'yearly'} />
                     <div class="flex items-start justify-between gap-2">
                       <div>
                         <div class="flex items-center gap-2">
@@ -315,7 +318,7 @@ const breadcrumbJsonLd = {
   const $ = (id) => document.getElementById(id);
 
   const state = {
-    billing: 'monthly',
+    billing: initialBilling,
     country: '',
     vatNumber: '',
     vatRates: {},
@@ -433,6 +436,18 @@ const breadcrumbJsonLd = {
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Page statique : la périodicité arrive en paramètre d'URL et ne peut être
+    // lue qu'ici, côté navigateur. Elle doit s'appliquer AVANT le récapitulatif.
+    const demande = new URLSearchParams(window.location.search).get('billing');
+    if (demande === 'monthly' || demande === 'yearly') {
+      state.billing = demande;
+      document.querySelectorAll('.plan-option').forEach((option) => {
+        const actif = option.dataset.billing === demande;
+        option.classList.toggle('is-selected', actif);
+        const input = option.querySelector('input');
+        if (input) input.checked = actif;
+      });
+    }
     $('promoCode').addEventListener('input', renderRecap);
     initPayment();
     renderRecap();
