@@ -225,6 +225,11 @@ const lp = (href: string) => localizePath(href, locale);
             {plan.cta.label}
             <Icon name="arrowRight" class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1 inline-block" />
           </a>
+          <p class="mt-2 text-center text-xs text-encre/50">
+            {locale === 'en'
+              ? '30-day free trial. Card required, first billing on day 30.'
+              : '30 jours offerts. Carte requise, première facturation à J+30.'}
+          </p>
         </article>
       ))}
     </div>
