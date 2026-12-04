@@ -10,8 +10,8 @@ import RelatedReading from '@/components/RelatedReading.astro';
 
 const lp = (href: string) => localizePath(href, 'en');
 
-const pageTitle = 'White label: your domain, your colors, your emails';
-const pageDescription = 'Optibilan disappears. Your brand remains. Logo, colors, domain, wording, AI assistant, emails, legal notices, terms: everything is yours.';
+const pageTitle = 'White label: your colors, your emails, your wording';
+const pageDescription = 'Optibilan disappears. Your brand remains. Logo, colors, wording, AI assistant, emails, legal notices, terms: everything is yours.';
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -39,7 +39,7 @@ const breadcrumbJsonLd = {
     <Hero
       title="Your method.
 Your brand."
-      subtitle="Logo, colors, domain, wording, AI assistant, emails, legal notices, terms: everything is yours. Your clients never see Optibilan."
+      subtitle="Logo, colors, wording, AI assistant, emails, legal notices, terms: everything is yours. Your clients never see Optibilan."
       primaryCTA={{ href: lp('/pricing/'), label: 'Join Optibilan' }}
       secondaryCTA={{ href: lp('/checkout/solo/'), label: 'Choose this plan' }}
     />
@@ -51,7 +51,7 @@ Your brand."
             BEFORE
           </h2>
           <p class="text-lg text-encre/60 max-w-2xl mx-auto">
-            Show your clients YOUR method, YOUR colors, YOUR domain. Optibilan steps aside completely.
+            Show your clients YOUR method, YOUR colors, YOUR wording. Optibilan steps aside completely.
           </p>
         </header>
 
@@ -63,7 +63,6 @@ Your brand."
             <ul class="space-y-2 text-encre/70">
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Visible Optibilan logo</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Optibilan colors (blue/indigo)</li>
-              <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> app.optibilan.com domain</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Default wording "coaché / client"</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> AI assistant named "Optibilan"</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Emails from @optibilan.com</li>
@@ -77,10 +76,9 @@ Your brand."
             <ul class="space-y-2 text-encre/70">
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR logo</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR colors (full theme or custom palette)</li>
-              <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR domain (app.yourpractice.com)</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR wording (member / patient / client / athlete…)</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR AI assistant (first name, tone, specialty)</li>
-              <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR emails (@yourpractice.com)</li>
+              <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR emails (custom sender name)</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> YOUR legal notices, terms, GDPR</li>
             </ul>
           </article>
@@ -107,8 +105,7 @@ Your brand."
             <h3 class="font-display text-2xl font-bold text-encre mb-4">Desktop + mobile, your practice everywhere</h3>
             <ul class="space-y-3 text-encre/60 mb-8">
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Logo, colors, full theme</li>
-              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Custom domain (app.yourpractice.com)</li>
-              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Emails @yourpractice.com (DKIM/SPF/DMARC)</li>
+              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Emails under your practice name</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Wording: member / patient / client / athlete</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Named AI assistant, legal notices, your own terms</li>
             </ul>
@@ -131,10 +128,9 @@ Your brand."
           {[
             { icon: 'logo', title: 'Logo & favicon', desc: 'Upload SVG/PNG. Favicon generated automatically. Responsive.' },
             { icon: 'chart', title: 'Full theme', desc: 'Primary and secondary colors, backgrounds, borders. Light/dark mode. Custom palette or presets.' },
-            { icon: 'globe', title: 'Custom domain', desc: 'Subdomain (app.yourpractice.com) or root domain. DNS handled, automatic SSL (Let\'s Encrypt / Cloudflare).' },
             { icon: 'document', title: 'Wording', desc: 'coaché / patient / member / client / athlete… Everywhere: UI, emails, notifications, PDFs.' },
             { icon: 'brain', title: 'AI assistant', desc: 'First name, tone (formal/supportive/direct), specialty, guardrails, sample answers.' },
-            { icon: 'mail', title: 'Transactional emails', desc: 'Sender @yourpractice.com. Branded HTML templates. DKIM/SPF/DMARC on your domain.' },
+            { icon: 'mail', title: 'Transactional emails', desc: 'Custom sender name. Branded HTML templates. Sending goes through the Optibilan infrastructure.' },
             { icon: 'shield', title: 'Legal notices & terms', desc: 'Your legal notices, terms of service, privacy policy. Injected into the client area and emails.' },
             { icon: 'code', title: 'Custom CSS/JS (Cabinet)', desc: 'Code injection in <head> / <body>. Tracking, chat, advanced design. Without breaking updates.' },
           ].map((item, i) => (
@@ -156,7 +152,6 @@ Your brand."
               <ul class="space-y-2 text-encre/60">
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Logo</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Colors</li>
-                <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Custom domain</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Wording</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> AI assistant</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Custom emails</li>
@@ -167,7 +162,6 @@ Your brand."
               <ul class="space-y-2 text-encre/60">
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Logo</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Colors</li>
-                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Custom domain</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Wording</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> AI assistant</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Custom emails</li>
@@ -178,10 +172,9 @@ Your brand."
               <ul class="space-y-2 text-encre/60">
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Logo</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Colors</li>
-                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Custom domain</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Wording</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> AI assistant</li>
-                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Emails @yourpractice.com</li>
+                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Emails under your practice name</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Legal notices / terms</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Custom CSS/JS</li>
               </ul>

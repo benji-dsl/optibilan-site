@@ -8,7 +8,7 @@ import TrustBar from '../../components/TrustBar.astro';
 import Icon from '../../components/Icon.astro';
 
 const pageTitle = 'Logiciel pour médecins : bilans et biomarqueurs';
-const pageDescription = 'Le logiciel de suivi santé des médecins : bilans, biomarqueurs 130+, habitudes, coordination inter-professionnelle et permissions. Essai offert 30 jours.';
+const pageDescription = 'Le logiciel de suivi santé des médecins : bilans, biomarqueurs 130+, habitudes, coordination inter-professionnelle et permissions. Offre de lancement : 3 mois offerts avec le code BETA3MOIS sur le mensuel.';
 
 const eduOrgJsonLd = {
   '@context': 'https://schema.org',
@@ -157,7 +157,7 @@ au cœur de votre pratique."
             { href: '/product/check-ins/', icon: 'chart', title: 'Bilans & Progression', desc: 'Bilans longs, templates, suivi dans le temps', color: 'bordeaux' },
             { href: '/product/engagement/', icon: 'users', title: 'Gamification & Habitudes', desc: 'Habitudes, journal, alertes IA, adhérence', color: 'indigo' },
             { href: '/product/nutrition/', icon: 'document', title: 'Nutrition & Plans', desc: 'Templates, listes de courses, compléments', color: 'bleu-ardoise' },
-            { href: '/product/white-label/', icon: 'shield', title: 'Marque Blanche', desc: 'Votre logo, vos couleurs, votre domaine', color: 'bordeaux' },
+            { href: '/product/white-label/', icon: 'shield', title: 'Marque Blanche', desc: 'Votre logo, vos couleurs, vos emails', color: 'bordeaux' },
             { href: '/product/integrations/', icon: 'code', title: 'API & Intégrations', desc: 'Webhooks, n8n, sync Notion, calendrier ICS', color: 'bleu-ardoise' },
           ].map(mod => (
             <a href={mod.href} class="card-hover p-6 text-center group" style={`--mod-color: var(--color-${mod.color})`}>

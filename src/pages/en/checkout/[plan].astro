@@ -67,8 +67,8 @@ const pageTitle = selectedPlan
   ? `Get started with Optibilan - ${planDetails!.name} plan`
   : 'Get started with Optibilan';
 const pageDescription = selectedPlan
-  ? `${planDetails!.name} plan: 30-day free trial. Your card is saved today, first billing on day 30.`
-  : 'Optibilan - 30-day free trial, first billing on day 30.';
+  ? `${planDetails!.name} plan: launch offer. Your card is saved today, first billing according to the plan you choose.`
+  : 'Optibilan - launch offer, card saved today, first billing according to the plan you choose.';
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -98,7 +98,7 @@ const breadcrumbJsonLd = {
       {selectedPlan && planDetails ? (
         <div class="absolute left-1/2 -translate-x-1/2 min-w-0 text-center">
           <p class="truncate font-display text-base font-bold text-encre md:text-lg">Complete your signup</p>
-          <p class="truncate text-xs text-body-light md:text-sm"><span data-trial-label>30 days free</span> with Optibilan {planDetails.name}.</p>
+          <p class="truncate text-xs text-body-light md:text-sm"><span data-trial-label>Launch offer</span> with Optibilan {planDetails.name}.</p>
         </div>
       ) : null}
     </div>
@@ -260,7 +260,7 @@ const breadcrumbJsonLd = {
               <section aria-labelledby="promo-title">
                 <label id="promo-title" for="promoCode" class="block text-sm font-medium text-encre mb-2">Promotion code (optional)</label>
                 <input id="promoCode" name="promoCode" type="text" autocomplete="off" maxlength="40" class="checkout-input" aria-describedby="promo-help" />
-                <p id="promo-help" class="mt-2 text-xs text-muted-light">BETA3MOIS: three months free on monthly subscriptions, for first-time users. 18 new places; 2 places reserved for earlier invitations. This replaces the standard 30-day trial.</p>
+                <p id="promo-help" class="mt-2 text-xs text-muted-light">BETA3MOIS: launch offer, three months free on monthly subscriptions for first-time users, one use per person. 18 new places; 2 places reserved for earlier invitations.</p>
               </section>
 
               <section aria-labelledby="final-title">
@@ -285,7 +285,7 @@ const breadcrumbJsonLd = {
                   type="submit" id="submit-btn"
                   class="btn-primary mt-5 w-full py-4 px-6 text-lg font-semibold rounded-xl transition-all duration-200"
                 >
-                  Start my 30 free days
+                  Start my subscription
                 </button>
                 <p id="cta-zero" class="mt-3 text-center text-sm font-semibold text-vert-fonce">Today: €0</p>
                 <p class="mt-2 text-center text-xs text-muted-light">
@@ -300,7 +300,7 @@ const breadcrumbJsonLd = {
                 <svg class="w-6 h-6 text-bleu-signature" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
                 </svg>
-                <h3 class="mt-2 text-sm font-semibold text-encre" data-trial-label>30 days free</h3>
+                <h3 class="mt-2 text-sm font-semibold text-encre" data-trial-label>Launch offer</h3>
                 <p class="mt-1 text-xs text-muted-light">Explore Optibilan before your first billing.</p>
               </div>
               <div class="rounded-xl border border-encre/10 p-4">
@@ -398,11 +398,11 @@ const breadcrumbJsonLd = {
 
   function renderRecap() {
     const yearly = state.billing === 'yearly';
-    $('submit-btn').textContent = betaRequested() ? 'Start my 3 free months' : 'Start my 30 free days';
-    document.querySelectorAll('[data-trial-label]').forEach(el => { el.textContent = betaRequested() ? "3 months free" : "30 days free"; });
+    $('submit-btn').textContent = betaRequested() ? 'Start my 3 free months' : 'Start my subscription';
+    document.querySelectorAll('[data-trial-label]').forEach(el => { el.textContent = betaRequested() ? "3 months free" : "Launch offer"; });
     $('final-cadence').textContent = yearly ? 'Yearly · 2 months free' : 'Monthly';
     const totalLabel = $('total-label');
-    if (totalLabel) totalLabel.textContent = betaRequested() ? 'Total after the 3 free months' : 'Total after the trial';
+    if (totalLabel) totalLabel.textContent = betaRequested() ? 'Total after the 3 free months' : 'Total at first billing';
     $('cta-total').textContent = `${eur(totalPrice())} incl. VAT`;
     $('cta-date').textContent = `First billing on ${trialEndDate()}`;
 
@@ -488,6 +488,11 @@ const breadcrumbJsonLd = {
         if (input) input.checked = active;
       });
     }
+    // Le code de l'offre de lancement peut arriver dans l'adresse depuis les
+    // pages tarifs. On le pré-remplit, et le récapitulatif bascule seul sur
+    // les trois mois offerts.
+    const promoParam = new URLSearchParams(window.location.search).get('promo');
+    if (promoParam && $('promoCode')) $('promoCode').value = promoParam.trim().toUpperCase();
     $('promoCode').addEventListener('input', renderRecap);
     initPayment();
     renderRecap();

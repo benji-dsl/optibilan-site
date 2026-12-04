@@ -123,7 +123,7 @@ Une seule vision des personnes suivies."
         <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bordeaux/5 via-papier to-rose-bordeaux/5 border border-encre/10 mb-16">
           <h3 class="font-display text-xl md:text-2xl font-bold text-encre mb-4">Retour d'expérience cabinet</h3>
           <blockquote class="text-encre/70 leading-relaxed mb-4 italic max-w-2xl">
-            "J'ai lancé mon accompagnement signature à 1 800€/mois grâce à la marque blanche totale : domaine custom, emails @ma-methode.fr, assistant IA 'Julie', vocabulaire 'membre'. Mes membres ne voient jamais Optibilan. Les intégrations m'ont permis de brancher Notion (CRM), Slack (alertes équipe), Stripe (facturation auto). En 6 mois : 45 membres à 1 800€ = 81k€ MRR, solo. Le support technique répond en <2h. C'est un OS, pas un SaaS."
+            "J'ai lancé mon accompagnement signature à 1 800€/mois grâce à la marque blanche totale : emails @ma-methode.fr, assistant IA 'Julie', vocabulaire 'membre'. Mes membres ne voient jamais Optibilan. Les intégrations m'ont permis de brancher Notion (CRM), Slack (alertes équipe), Stripe (facturation auto). En 6 mois : 45 membres à 1 800€ = 81k€ MRR, solo. Le support technique répond en <2h. C'est un OS, pas un SaaS."
           </blockquote>
           <footer class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-full bg-gradient-to-br from-bleu-signature to-bleu-lecture flex items-center justify-center text-craie font-bold text-sm">JM</div>
@@ -139,11 +139,11 @@ Une seule vision des personnes suivies."
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             { href: '/product/admin/', icon: 'shield', title: 'Administration', desc: 'Utilisateurs, rôles, 2FA, offres, mentions, modules, RGPD, audit, API', color: 'bordeaux' },
-            { href: '/product/white-label/', icon: 'shield', title: 'Marque Blanche Totale', desc: 'Logo, thème, domaine, vocabulaire, IA, emails, mentions, CGV', color: 'bordeaux' },
+            { href: '/product/white-label/', icon: 'shield', title: 'Marque Blanche Totale', desc: 'Logo, thème, vocabulaire, IA, emails, mentions, CGV', color: 'bordeaux' },
             { href: '/product/crm/', icon: 'lock', title: 'Journal Coaching & CRM', desc: 'Entrées typées, pipeline, relances, partage, sync Notion', color: 'bleu-ardoise' },
             { href: '/product/check-ins/', icon: 'chart', title: 'Bilans & Progression', desc: 'Questionnaires, graphiques, détection alertes d\'adhérence, export PDF', color: 'bleu-signature' },
             { href: '/product/integrations/', icon: 'code', title: 'Intégrations & SSO', desc: 'REST v1, OpenAPI, clés scopées, SSO/SAML, connecteurs', color: 'bleu-ardoise' },
-            { href: '/product/health/', icon: 'globe', title: 'Santé & Biomarqueurs', desc: 'Biologie 130+, wearables, IA lit PDF, corrélations, HDS', color: 'bleu-clair' },
+            { href: '/product/health/', icon: 'globe', title: 'Santé & Biomarqueurs', desc: 'Biologie 130+, wearables, IA lit PDF, corrélations', color: 'bleu-clair' },
           ].map(mod => (
             <a href={mod.href} class="card-hover p-6 text-center group" style={`--mod-color: var(--color-${mod.color})`}>
               <div class="icon-wrapper mx-auto mb-4" aria-hidden="true" style={`background-color: color-mix(in oklab, var(--color-${mod.color}) 15%, transparent);`}>

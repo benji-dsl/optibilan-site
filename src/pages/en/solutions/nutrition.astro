@@ -11,7 +11,7 @@ import { localizePath } from '@/i18n/config';
 const lp = (href: string) => localizePath(href, 'en');
 
 const pageTitle = 'Software for nutritionists: complete nutrition tracking';
-const pageDescription = 'The nutrition-tracking software for nutritionists: personalized plans, habits, shopping lists and supplements in a single record. Free trial.';
+const pageDescription = 'The nutrition-tracking software for nutritionists: personalized plans, habits, shopping lists and supplements in a single record. Launch offer: 3 months free with code BETA3MOIS on monthly plans.';
 
 const eduOrgJsonLd = {
   '@context': 'https://schema.org',
@@ -148,7 +148,7 @@ in a single record."
             { href: '/product/health/', icon: 'globe', title: 'Health & Biomarkers', desc: 'Blood panel (130+ markers), AI reads lab PDFs, correlations', color: 'bleu-clair' },
             { href: '/product/engagement/', icon: 'users', title: 'Habits & Adherence', desc: 'Water, supplements, reminders, barcode scan, adherence rate', color: 'bordeaux' },
             { href: '/product/crm/', icon: 'lock', title: 'Journal & Documents', desc: 'Notes, attachments, patient sharing, Notion sync', color: 'bleu-ardoise' },
-            { href: '/product/white-label/', icon: 'shield', title: 'White Label', desc: 'Your logo, your colors, your domain, your emails', color: 'bordeaux' },
+            { href: '/product/white-label/', icon: 'shield', title: 'White Label', desc: 'Your logo, your colors, your emails', color: 'bordeaux' },
           ].map(mod => (
             <a href={lp(mod.href)} class="card-hover p-6 text-center group" style={`--mod-color: var(--color-${mod.color})`}>
               <div class="icon-wrapper mx-auto mb-4" aria-hidden="true" style={`background-color: color-mix(in oklab, var(--color-${mod.color}) 15%, transparent);`}>

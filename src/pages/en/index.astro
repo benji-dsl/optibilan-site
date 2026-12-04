@@ -13,7 +13,7 @@ const lp = (href: string) => localizePath(href, 'en');
 
 const pageTitle = 'Optibilan: coaching and client tracking software for pros';
 const pageDescription =
-  'Coaching and client-tracking software for health professionals: check-ins, nutrition, training and biomarkers in one platform. 30-day free trial.';
+  'Coaching and client-tracking software for health professionals: check-ins, nutrition, training and biomarkers in one platform. Launch offer: 3 months free with code BETA3MOIS on monthly plans.';
 
 const socialProof = [
   { name: 'Studio Performance', type: 'Sports coaching', location: 'Bordeaux', clients: 120, image: '/images/cabinets/01-studio-performance-realiste.webp' },
@@ -137,7 +137,7 @@ const testimonials = [
     role: 'Health coach & Founder',
     company: 'Méthode Équilibre, Lille',
     quote:
-      "I launched my signature program at €1,800 a month thanks to the full white label: custom domain, emails from @ma-methode.fr, an AI assistant called 'Julie', 'member' wording. My members never see Optibilan.",
+      "I launched my signature program at €1,800 a month thanks to the full white label: emails from @ma-methode.fr, an AI assistant called 'Julie', 'member' wording. My members never see Optibilan.",
     result: '€81k MRR solo • Fully own brand',
   },
 ];
@@ -157,10 +157,10 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: 'Do you offer a free trial?',
+      name: 'What is the launch offer?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. A free trial lets you test the platform before subscribing.',
+        text: 'Three months free on the monthly subscription with code BETA3MOIS, card required, one use per person and while places last. Then €49, €99 or €199 excl. VAT per month.',
       },
     },
     {
@@ -372,7 +372,7 @@ Follow 3x more clients without losing your evenings."
             <ul class="space-y-3 mb-8 max-w-xl">
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> Unified dashboard: check-ins, programs, nutrition, health, mental</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> AI that structures, summarizes and alerts, and you approve</li>
-              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> Full white label: your practice, your domain, your emails</li>
+              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> Full white label: your practice, your colors, your emails</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> API, webhooks, integrations: plug in your own ecosystem</li>
             </ul>
             <a href={lp('/product/overview/')} class="btn btn-solid group inline-flex items-center gap-2">
@@ -476,7 +476,7 @@ Follow 3x more clients without losing your evenings."
     <CTA
       variant="gold"
       title="Ready to structure your practice?"
-      subtitle="30 days to test every feature, cancel in one click."
+      subtitle="Launch offer: 3 months free with code BETA3MOIS, card required. Cancel in one click."
       primaryCTA={{ href: '/pricing/', label: 'Join Optibilan' }}
       secondaryCTA={{ href: '/checkout/solo/', label: 'Choose this plan' }}
     />

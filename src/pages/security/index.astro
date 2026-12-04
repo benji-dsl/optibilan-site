@@ -8,7 +8,7 @@ import TrustBar from '../../components/TrustBar.astro';
 import Icon from '../../components/Icon.astro';
 
 const pageTitle = 'Sécurité et conformité : RGPD, accès, traçabilité';
-const pageDescription = 'Découvrez comment Optibilan protège les données, contrôle les accès et organise son infrastructure. Sécurité, RGPD, HDS, audit trail, infrastructure européenne.';
+const pageDescription = 'Découvrez comment Optibilan protège les données, contrôle les accès et organise son infrastructure. Sécurité, RGPD, audit trail, infrastructure européenne.';
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -223,7 +223,7 @@ C'est une exigence de base."
             <Icon name="arrowRight" class="w-6 h-6 text-encre/30 mx-2" />
             <div class="inline-flex items-center gap-4 p-4 rounded-lg bg-blanc border border-encre/10 shadow-sm">
               <Icon name="database" class="w-6 h-6 text-emerald-500" />
-              <span class="font-medium text-encre">Supabase PostgreSQL<br>(EU West, PITR, AES-256, HDS)</span>
+              <span class="font-medium text-encre">Supabase PostgreSQL<br>(EU West, PITR, AES-256)</span>
             </div>
             <Icon name="arrowRight" class="w-6 h-6 text-encre/30 mx-2" />
             <div class="inline-flex items-center gap-4 p-4 rounded-lg bg-blanc border border-encre/10 shadow-sm">
@@ -235,7 +235,7 @@ C'est une exigence de base."
           <div class="grid md:grid-cols-3 gap-6 mt-8">
             {[
               { icon: 'cloud', title: 'Cloudflare', desc: 'CDN, WAF (OWASP Top 10), DDoS L3/L4/L7, Tunnel zero-trust (pas de port ouvert), Analytics agrégés', certs: 'SOC 2 Type II, ISO 27001, FedRAMP' },
-              { icon: 'database', title: 'Supabase', desc: 'PostgreSQL managé, Auth, Storage, Edge Functions, PITR 7j, Snapshots quotidiens', certs: 'SOC 2 Type II, ISO 27001, HIPAA, RGPD, HDS' },
+              { icon: 'database', title: 'Supabase', desc: 'PostgreSQL managé, Auth, Storage, Edge Functions, PITR 7j, Snapshots quotidiens', certs: 'SOC 2 Type II, ISO 27001, RGPD' },
               { icon: 'credit-card', title: 'Stripe', desc: 'Paiements, facturation, abonnements, Portail client, PCI DSS Level 1', certs: 'PCI DSS Level 1, SOC 1/2, ISO 27001' },
             ].map(item => (
               <article class="p-6 rounded-xl border border-encre/10 bg-blanc">
@@ -320,7 +320,7 @@ C'est une exigence de base."
               <tr>
                 <td class="py-3 font-medium text-encre">Données de santé (Art. 9)</td>
                 <td class="py-3 text-center text-encre/60">Sous-traitant (cabinets = responsables)</td>
-                <td class="py-3 text-center text-encre/60">Supabase (HDS certifié EU West)</td>
+                <td class="py-3 text-center text-encre/60">Supabase (EU West)</td>
                 <td class="py-3 text-center"><a href="/legal/sous-traitance/" class="text-bleu-signature hover:underline">Registre</a></td>
               </tr>
               <tr>
@@ -337,7 +337,7 @@ C'est une exigence de base."
               </tr>
               <tr>
                 <td class="py-3 font-medium text-encre">HDS</td>
-                <td class="py-3 text-center text-encre/60">Non certifié (sous-traitant HDS via Supabase)</td>
+                <td class="py-3 text-center text-encre/60">Non certifié à ce jour</td>
                 <td class="py-3 text-center text-encre/60">Supabase EU West ✓</td>
                 <td class="py-3 text-center"><a href="/legal/sous-traitance/" class="text-bleu-signature hover:underline">Registre</a></td>
               </tr>

@@ -7,8 +7,8 @@ import CTA from '../../../components/CTA.astro';
 import Icon from '../../../components/Icon.astro';
 import RelatedReading from '@/components/RelatedReading.astro';
 
-const pageTitle = 'Marque blanche : votre domaine, vos couleurs, vos emails';
-const pageDescription = 'Optibilan disparaît. Votre marque reste. Logo, couleurs, domaine, vocabulaire, assistant IA, emails, mentions légales, CGV - tout est à vous.';
+const pageTitle = 'Marque blanche : vos couleurs, vos emails, votre vocabulaire';
+const pageDescription = 'Optibilan disparaît. Votre marque reste. Logo, couleurs, vocabulaire, assistant IA, emails, mentions légales, CGV - tout est à vous.';
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -34,7 +34,7 @@ const breadcrumbJsonLd = {
     <Hero
       title="Votre méthode. 
 Votre marque."
-      subtitle="Logo, couleurs, domaine, vocabulaire, assistant IA, emails, mentions légales, CGV - tout est à vous. Les personnes que vous suivez ne voient jamais Optibilan."
+      subtitle="Logo, couleurs, vocabulaire, assistant IA, emails, mentions légales, CGV - tout est à vous. Les personnes que vous suivez ne voient jamais Optibilan."
       primaryCTA={{ href: '/pricing/', label: 'Rejoindre Optibilan' }}
       secondaryCTA={{ href: '/checkout/solo/', label: 'Essayer Optibilan' }}
     />
@@ -46,7 +46,7 @@ Votre marque."
             AVANT
           </h2>
           <p class="text-lg text-encre/60 max-w-2xl mx-auto">
-            Montrez aux personnes que vous suivez VOTRE méthode, VOS couleurs, VOTRE domaine. Optibilan s'efface totalement.
+            Montrez aux personnes que vous suivez VOTRE méthode, VOS couleurs, VOTRE vocabulaire. Optibilan s'efface totalement.
           </p>
         </header>
 
@@ -58,7 +58,6 @@ Votre marque."
             <ul class="space-y-2 text-encre/70">
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Logo Optibilan visible</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Couleurs Optibilan (bleu/indigo)</li>
-              <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Domaine app.optibilan.com</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Vocabulaire "membre / personne"</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Assistant IA "Optibilan"</li>
               <li class="flex items-start gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500 flex-shrink-0" /> Emails @optibilan.com</li>
@@ -72,10 +71,9 @@ Votre marque."
             <ul class="space-y-2 text-encre/70">
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOTRE logo</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOS couleurs (thème complet ou palette custom)</li>
-              <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOTRE domaine (app.votrecabinet.fr)</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOTRE vocabulaire (membre / patient / sportif / personne…)</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOTRE assistant IA (prénom, ton, spécialité)</li>
-              <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOS emails (@votrecabinet.fr)</li>
+              <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOS emails (nom d'expéditeur personnalisé)</li>
               <li class="flex items-start gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500 flex-shrink-0" /> VOS mentions légales, CGV, RGPD</li>
             </ul>
           </article>
@@ -102,8 +100,7 @@ Votre marque."
             <h3 class="font-display text-2xl font-bold text-encre mb-4">Desktop + mobile, votre cabinet partout</h3>
             <ul class="space-y-3 text-encre/60 mb-8">
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Logo, couleurs, thème complet</li>
-              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Domaine custom (app.votrecabinet.fr)</li>
-              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Emails @votrecabinet.fr (DKIM/SPF/DMARC)</li>
+              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Emails au nom de votre cabinet</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Vocabulaire : membre / patient / sportif / personne</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-bleu-signature flex-shrink-0 mt-0.5" /> Assistant IA nommé, mentions légales, CGV à vous</li>
             </ul>
@@ -126,10 +123,9 @@ Votre marque."
           {[
             { icon: 'logo', title: 'Logo & Favicon', desc: 'Upload SVG/PNG. Favicon auto-généré. Responsive.' },
             { icon: 'chart', title: 'Thème complet', desc: 'Couleurs primaires, secondaires, backgrounds, bordures. Mode clair/sombre. Palette custom ou presets.' },
-            { icon: 'globe', title: 'Domaine custom', desc: 'Sous-domaine (app.votrecabinet.fr) ou domaine racine. DNS géré, SSL auto (Let\'s Encrypt / Cloudflare).' },
             { icon: 'document', title: 'Vocabulaire', desc: 'patient / membre / sportif / personne… Partout : UI, emails, notifications, PDF.' },
             { icon: 'brain', title: 'Assistant IA', desc: 'Prénom, ton (formel/bienveillant/direct), spécialité, garde-fous, exemples de réponses.' },
-            { icon: 'mail', title: 'Emails transactionnels', desc: 'Expéditeur @votrecabinet.fr. Templates HTML brandés. DKIM/SPF/DMARC sur votre domaine.' },
+            { icon: 'mail', title: 'Emails transactionnels', desc: "Nom d'expéditeur personnalisé. Templates HTML brandés. L'envoi passe par l'infrastructure Optibilan." },
             { icon: 'shield', title: 'Mentions & CGV', desc: 'Vos mentions légales, CGV, politique confidentialité. Injectées dans l\'espace des personnes et les emails.' },
             { icon: 'code', title: 'CSS/JS custom (Cabinet)', desc: 'Injection code dans <head> / <body>. Tracking, chat, design avancé. Sans casser les mises à jour.' },
           ].map((item, i) => (
@@ -151,7 +147,6 @@ Votre marque."
               <ul class="space-y-2 text-encre/60">
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Logo</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Couleurs</li>
-                <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Domaine custom</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Vocabulaire</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Assistant IA</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Emails custom</li>
@@ -162,7 +157,6 @@ Votre marque."
               <ul class="space-y-2 text-encre/60">
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Logo</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Couleurs</li>
-                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Domaine custom</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Vocabulaire</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Assistant IA</li>
                 <li class="flex items-center gap-2"><Icon name="shield" class="w-4 h-4 text-rose-500" /> Emails custom</li>
@@ -173,10 +167,9 @@ Votre marque."
               <ul class="space-y-2 text-encre/60">
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Logo</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Couleurs</li>
-                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Domaine custom</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Vocabulaire</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Assistant IA</li>
-                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Emails @votrecabinet.fr</li>
+                <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Emails au nom de votre cabinet</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> Mentions légales / CGV</li>
                 <li class="flex items-center gap-2"><Icon name="check" class="w-4 h-4 text-emerald-500" /> CSS/JS custom</li>
               </ul>

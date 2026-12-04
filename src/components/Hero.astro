@@ -46,7 +46,13 @@ const defaultCopy = {
 const homeTitle = title || defaultCopy.title;
 const homeSubtitle = subtitle ?? defaultCopy.subtitle;
 const primaryHref = localizePath(primaryCTA.href, locale);
-const secondaryHref = localizePath(secondaryCTA.href, locale);
+const secondaryLocal = localizePath(secondaryCTA.href, locale);
+// L'offre de lancement est portée par le code BETA3MOIS. Un CTA vers un
+// checkout l'emporte pour que la promesse de la page et le paiement coïncident.
+const secondaryHref =
+  secondaryLocal.startsWith('/checkout/') || secondaryLocal.startsWith('/en/checkout/')
+    ? `${secondaryLocal}${secondaryLocal.includes('?') ? '&' : '?'}promo=BETA3MOIS`
+    : secondaryLocal;
 const homeBadge = badge || "";
 const isImageBg = variant === 'home' || Boolean(backgroundImage);
 const heroBackground = variant === 'home'

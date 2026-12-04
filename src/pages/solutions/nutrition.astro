@@ -8,7 +8,7 @@ import TrustBar from '../../components/TrustBar.astro';
 import Icon from '../../components/Icon.astro';
 
 const pageTitle = 'Logiciel pour nutritionnistes : suivi nutritionnel complet';
-const pageDescription = 'Le logiciel de suivi nutritionnel des nutritionnistes : plans personnalisés, habitudes, listes de courses et compléments dans un dossier. Essai offert.';
+const pageDescription = 'Le logiciel de suivi nutritionnel des nutritionnistes : plans personnalisés, habitudes, listes de courses et compléments dans un dossier. Offre de lancement : 3 mois offerts avec le code BETA3MOIS sur le mensuel.';
 
 const eduOrgJsonLd = {
   '@context': 'https://schema.org',
@@ -144,7 +144,7 @@ dans un seul dossier."
             { href: '/product/health/', icon: 'globe', title: 'Santé & Biomarqueurs', desc: 'Bilan sanguin (130+ marqueurs), IA lit PDF labo, corrélations', color: 'bleu-clair' },
             { href: '/product/engagement/', icon: 'users', title: 'Habitudes & Observance', desc: 'Eau, suppléments, rappels, scan code-barres, taux adhérence', color: 'bordeaux' },
             { href: '/product/crm/', icon: 'lock', title: 'Journal & Documents', desc: 'Notes, pièces jointes, partage patient, sync Notion', color: 'bleu-ardoise' },
-            { href: '/product/white-label/', icon: 'shield', title: 'Marque Blanche', desc: 'Votre logo, vos couleurs, votre domaine, vos emails', color: 'bordeaux' },
+            { href: '/product/white-label/', icon: 'shield', title: 'Marque Blanche', desc: 'Votre logo, vos couleurs, vos emails', color: 'bordeaux' },
           ].map(mod => (
             <a href={mod.href} class="card-hover p-6 text-center group" style={`--mod-color: var(--color-${mod.color})`}>
               <div class="icon-wrapper mx-auto mb-4" aria-hidden="true" style={`background-color: color-mix(in oklab, var(--color-${mod.color}) 15%, transparent);`}>

@@ -11,7 +11,7 @@ import { localizePath } from '@/i18n/config';
 const lp = (href: string) => localizePath(href, 'en');
 
 const pageTitle = 'Software for multi-disciplinary practices and teams';
-const pageDescription = 'The software for multi-disciplinary practices: the whole team, one single view of the client. Multiple practitioners, permissions, white label, free trial.';
+const pageDescription = 'The software for multi-disciplinary practices: the whole team, one single view of the client. Multiple practitioners, permissions, white label, launch offer: 3 months free with code BETA3MOIS on monthly plans.';
 
 const eduOrgJsonLd = {
   '@context': 'https://schema.org',
@@ -127,7 +127,7 @@ One single view of the client."
         <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bordeaux/5 via-papier to-rose-bordeaux/5 border border-encre/10 mb-16">
           <h3 class="font-display text-xl md:text-2xl font-bold text-encre mb-4">Feedback from a practice</h3>
           <blockquote class="text-encre/70 leading-relaxed mb-4 italic max-w-2xl">
-            "I launched my signature program at €1,800 a month thanks to full white label: custom domain, emails @ma-methode.fr, an AI assistant called 'Julie', 'member' wording. My members never see Optibilan. The integrations let me plug in Notion (CRM), Slack (team alerts) and Stripe (automatic billing). In 6 months: 45 members at €1,800 = €81k MRR, solo. Technical support answers in under 2h. It is an OS, not a SaaS."
+            "I launched my signature program at €1,800 a month thanks to full white label: emails @ma-methode.fr, an AI assistant called 'Julie', 'member' wording. My members never see Optibilan. The integrations let me plug in Notion (CRM), Slack (team alerts) and Stripe (automatic billing). In 6 months: 45 members at €1,800 = €81k MRR, solo. Technical support answers in under 2h. It is an OS, not a SaaS."
           </blockquote>
           <footer class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-full bg-gradient-to-br from-bleu-signature to-bleu-lecture flex items-center justify-center text-craie font-bold text-sm">JM</div>
@@ -147,7 +147,7 @@ One single view of the client."
             { href: '/product/crm/', icon: 'lock', title: 'Coaching Journal & CRM', desc: 'Typed entries, pipeline, follow-ups, sharing, Notion sync', color: 'bleu-ardoise' },
             { href: '/product/check-ins/', icon: 'chart', title: 'Check-ins & Progress', desc: 'Questionnaires, charts, adherence alert detection, PDF export', color: 'bleu-signature' },
             { href: '/product/integrations/', icon: 'code', title: 'Integrations & SSO', desc: 'REST v1, OpenAPI, scoped keys, SSO/SAML, connectors', color: 'bleu-ardoise' },
-            { href: '/product/health/', icon: 'globe', title: 'Health & Biomarkers', desc: '130+ lab markers, wearables, AI reads PDFs, correlations, HDS', color: 'bleu-clair' },
+            { href: '/product/health/', icon: 'globe', title: 'Health & Biomarkers', desc: '130+ lab markers, wearables, AI reads PDFs, correlations', color: 'bleu-clair' },
           ].map(mod => (
             <a href={lp(mod.href)} class="card-hover p-6 text-center group" style={`--mod-color: var(--color-${mod.color})`}>
               <div class="icon-wrapper mx-auto mb-4" aria-hidden="true" style={`background-color: color-mix(in oklab, var(--color-${mod.color}) 15%, transparent);`}>

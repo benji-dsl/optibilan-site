@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { localeOf, localizePath } from '../i18n/config';
+import { PLAN_PRICES } from '../lib/plans';
 import { t } from '../i18n/ui';
 
 interface Props {
@@ -33,8 +34,8 @@ const PLANS = {
     {
       name: 'Solo',
       tagline: 'Coach indépendant',
-      priceMonthly: 49,
-      priceYearly: 490,
+      priceMonthly: PLAN_PRICES.SOLO.monthly,
+      priceYearly: PLAN_PRICES.SOLO.yearly,
       features: [
         `Jusqu'à 30 personnes`,
         '2 accès équipe, administrateur compris',
@@ -50,8 +51,8 @@ const PLANS = {
     {
       name: 'Studio',
       tagline: 'Petite équipe (2-5)',
-      priceMonthly: 99,
-      priceYearly: 990,
+      priceMonthly: PLAN_PRICES.STUDIO.monthly,
+      priceYearly: PLAN_PRICES.STUDIO.yearly,
       features: [
         `Jusqu'à 100 personnes`,
         '6 accès équipe, administrateur compris',
@@ -69,8 +70,8 @@ const PLANS = {
     {
       name: 'Cabinet',
       tagline: 'Structure 5+ coachs',
-      priceMonthly: 199,
-      priceYearly: 1990,
+      priceMonthly: PLAN_PRICES.CABINET.monthly,
+      priceYearly: PLAN_PRICES.CABINET.yearly,
       features: [
         'Personnes illimitées',
         'Accès staff illimités',
@@ -90,8 +91,8 @@ const PLANS = {
     {
       name: 'Solo',
       tagline: 'Independent coach',
-      priceMonthly: 49,
-      priceYearly: 490,
+      priceMonthly: PLAN_PRICES.SOLO.monthly,
+      priceYearly: PLAN_PRICES.SOLO.yearly,
       features: [
         'Up to 30 clients',
         '2 team seats, admin included',
@@ -107,8 +108,8 @@ const PLANS = {
     {
       name: 'Studio',
       tagline: 'Small team (2-5)',
-      priceMonthly: 99,
-      priceYearly: 990,
+      priceMonthly: PLAN_PRICES.STUDIO.monthly,
+      priceYearly: PLAN_PRICES.STUDIO.yearly,
       features: [
         'Up to 100 clients',
         '6 team seats, admin included',
@@ -126,8 +127,8 @@ const PLANS = {
     {
       name: 'Cabinet',
       tagline: 'Team with 5+ coaches',
-      priceMonthly: 199,
-      priceYearly: 1990,
+      priceMonthly: PLAN_PRICES.CABINET.monthly,
+      priceYearly: PLAN_PRICES.CABINET.yearly,
       features: [
         'Unlimited clients',
         'Unlimited staff seats',
@@ -198,14 +199,14 @@ const lp = (href: string) => localizePath(href, locale);
           <div class="mb-6" data-price-container>
             <div class="flex items-baseline gap-1" data-monthly>
               <span class="text-4xl font-bold text-encre">{plan.priceMonthly}</span>
-              <span class="text-encre/50">€{d.perMonth}</span>
+              <span class="text-encre/50">€ {d.perMonth}</span>
             </div>
             <div class="flex items-baseline gap-2 hidden" data-yearly>
               <span class="text-4xl font-bold text-encre">{Math.round(plan.priceYearly / 12)}</span>
-              <span class="text-encre/50">€{d.perMonth}</span>
+              <span class="text-encre/50">€ {d.perMonth}</span>
             </div>
             <p class="text-sm mt-1 hidden" data-yearly-note>
-              <span class="text-encre/50">{d.billed} {formatPrice(plan.priceYearly)}€ {d.perYear}</span>
+              <span class="text-encre/50">{d.billed} {formatPrice(plan.priceYearly)} € {d.perYear}</span>
               <span class="text-bordeaux font-medium ml-1">({d.yearlyBadge})</span>
             </p>
           </div>
@@ -221,14 +222,14 @@ const lp = (href: string) => localizePath(href, locale);
             </ul>
           </div>
 
-          <a href={lp(plan.cta.href)} data-plan-cta={lp(plan.cta.href)} class="btn-primary w-full group py-3 px-5 mt-auto text-base font-semibold rounded-xl transition-all duration-200">
+          <a href={`${lp(plan.cta.href)}?promo=BETA3MOIS`} data-plan-cta={lp(plan.cta.href)} class="btn-primary w-full group py-3 px-5 mt-auto text-base font-semibold rounded-xl transition-all duration-200">
             {plan.cta.label}
             <Icon name="arrowRight" class="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1 inline-block" />
           </a>
           <p class="mt-2 text-center text-xs text-encre/50">
             {locale === 'en'
-              ? '30-day free trial. Card required, first billing on day 30.'
-              : '30 jours offerts. Carte requise, première facturation à J+30.'}
+              ? `3 months free on monthly plans with code BETA3MOIS, then €${plan.priceMonthly} excl. VAT / month. Card required.`
+              : `3 mois offerts sur le mensuel avec le code BETA3MOIS, puis ${plan.priceMonthly} € HT/mois. Carte requise.`}
           </p>
         </article>
       ))}
@@ -254,6 +255,10 @@ const lp = (href: string) => localizePath(href, locale);
     ctaLinks.forEach((link) => {
       const url = new URL(link.dataset.planCta, window.location.origin);
       url.searchParams.set('billing', period);
+      // Le promo BETA3MOIS ne s'applique qu'au mensuel (Stripe le refuse sur
+      // l'annuel). On le retire du lien quand on bascule sur l'annuel.
+      if (period === 'yearly') url.searchParams.delete('promo');
+      else url.searchParams.set('promo', 'BETA3MOIS');
       link.setAttribute('href', url.pathname + url.search + url.hash);
     });
     monthlyBtn?.classList.toggle('bg-bleu-lecture', !isYearly);

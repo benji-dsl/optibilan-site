@@ -9,7 +9,7 @@ import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 
 const pageTitle = 'Optibilan : logiciel de coaching et suivi des personnes';
-const pageDescription = 'Le logiciel de coaching et de suivi des personnes pour les pros de la santé : bilans, nutrition, sport et biométriques sur une plateforme. Essai offert 30 jours.';
+const pageDescription = 'Le logiciel de coaching et de suivi des personnes pour les pros de la santé : bilans, nutrition, sport et biométriques sur une plateforme. Offre de lancement : 3 mois offerts avec le code BETA3MOIS sur le mensuel.';
 
 const socialProof = [
   { name: 'Studio Performance', type: 'Coaching sportif', location: 'Bordeaux', personnes: 120, image: '/images/cabinets/01-studio-performance-realiste.webp' },
@@ -133,7 +133,7 @@ const testimonials = [
     role: 'Coach santé & Fondatrice',
     company: 'Méthode Équilibre, Lille',
     photo: '/images/avatars/avatar-placeholder-3.svg',
-    quote: '"J\'ai lancé mon accompagnement signature à 1 800€/mois grâce à la marque blanche totale : domaine custom, emails @ma-methode.fr, assistant IA \'Julie\', vocabulaire \'membre\'. Mes membres ne voient jamais Optibilan."',
+    quote: '"J\'ai lancé mon accompagnement signature à 1 800€/mois grâce à la marque blanche totale : emails @ma-methode.fr, assistant IA \'Julie\', vocabulaire \'membre\'. Mes membres ne voient jamais Optibilan."',
     result: '81k€ MRR solo • Marque 100% sienne',
   },
 ];
@@ -152,10 +152,10 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: 'Proposez-vous un essai gratuit ?',
+      name: 'Quelle est l\'offre de lancement ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Oui, un essai gratuit est proposé pour tester la plateforme avant de souscrire.'
+        text: 'Trois mois offerts sur l\'abonnement mensuel avec le code BETA3MOIS, carte requise, une utilisation par personne et dans la limite des places. Ensuite 49, 99 ou 199 € HT/mois.'
       }
     },
     {
@@ -163,7 +163,7 @@ const faqJsonLd = {
       name: 'Peut-on utiliser Optibilan en marque blanche ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: "Oui, la marque blanche totale est disponible selon l'offre choisie (logo, domaine, assistant IA, vocabulaire, etc.)."
+        text: "Oui, la marque blanche totale est disponible selon l'offre choisie (logo, couleurs, assistant IA, vocabulaire, etc.)."
       }
     },
     {
@@ -382,7 +382,7 @@ Suivez trois fois plus de personnes sans y passer vos soirées."
             <ul class="space-y-3 mb-8 max-w-xl">
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> Dashboard unifié : bilans, programmes, nutrition, santé, mental</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> IA qui structure, synthétise, alerte : vous validez</li>
-              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> Marque blanche totale : votre cabinet, votre domaine, vos emails</li>
+              <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> Marque blanche totale : votre cabinet, vos couleurs, vos emails</li>
               <li class="flex items-start gap-3"><Icon name="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" /> API, webhooks, intégrations : branchez votre écosystème</li>
             </ul>
             <a href="/product/overview/" class="btn btn-solid group inline-flex items-center gap-2">
@@ -486,7 +486,7 @@ Suivez trois fois plus de personnes sans y passer vos soirées."
     <CTA
       variant="gold"
       title="Prêt à structurer votre cabinet ?"
-      subtitle="30 jours pour tester toutes les fonctionnalités, annulation en 1 clic."
+      subtitle="Offre de lancement : 3 mois offerts avec le code BETA3MOIS, carte requise. Annulation en 1 clic."
       primaryCTA={{ href: '/pricing/', label: 'Rejoindre Optibilan' }}
       secondaryCTA={{ href: '/checkout/solo/', label: 'Choisir cette offre' }}
     />

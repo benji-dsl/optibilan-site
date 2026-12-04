@@ -10,7 +10,7 @@ import { localizePath } from '@/i18n/config';
 const lp = (href: string) => localizePath(href, 'en');
 
 const pageTitle = 'Optibilan integrations and API: REST, webhooks, calendar';
-const pageDescription = 'Connect Optibilan to your ecosystem. Health, calendar, communication, automation, payment: everything integrates natively or through connectors.';
+const pageDescription = 'Connect Optibilan to your ecosystem. Health, calendar, communication, automation: everything integrates natively or through connectors.';
 
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
@@ -38,7 +38,7 @@ const breadcrumbJsonLd = {
     <Hero
       title="Optibilan plugs into 
 your ecosystem."
-      subtitle="Health, calendar, communication, automation, payment. Connect what you already use."
+      subtitle="Health, calendar, communication, automation. Connect what you already use."
       primaryCTA={{ href: '/docs/', label: 'API documentation' }}
       secondaryCTA={{ href: '/pricing/', label: 'Join Optibilan' }}
     />
@@ -123,9 +123,9 @@ your ecosystem."
               icon: 'credit-card',
               color: 'bleu-lecture',
               integrations: [
-                { name: 'Stripe', type: 'NATIVE', desc: 'Payments, subscriptions, client portal, invoices, webhooks (payment failed, invoice paid, subscription updated)', status: 'Available' },
+                { name: 'Stripe', type: 'NATIVE', desc: 'Practice payment collection is in preparation. Optibilan subscriptions are handled separately through Stripe.', status: 'Coming soon' },
                 { name: 'Systeme.io', type: 'AUTOMATION', desc: 'Manual invoicing / bank transfer: CSV invoice export → Systeme.io import', status: 'On request' },
-                { name: 'SEPA transfer', type: 'NATIVE', desc: 'SEPA direct debit via Stripe: mandate, automatic reconciliation, unpaid invoice follow-ups', status: 'Available' },
+                { name: 'SEPA transfer', type: 'NATIVE', desc: 'SEPA direct debit via Stripe: in preparation with practice payment collection.', status: 'Coming soon' },
               ],
             },
             {

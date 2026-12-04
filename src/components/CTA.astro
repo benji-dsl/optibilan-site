@@ -27,7 +27,13 @@ const {
 
 // Les href sont fournis sous forme canonique FR par les pages : on les traduit ici.
 const primaryHref = localizePath(primaryCTA.href, locale);
-const secondaryHref = localizePath(secondaryCTA.href, locale);
+const secondaryLocal = localizePath(secondaryCTA.href, locale);
+// L'offre de lancement est portée par le code BETA3MOIS. Un CTA vers un
+// checkout l'emporte pour que la promesse de la page et le paiement coïncident.
+const secondaryHref =
+  secondaryLocal.startsWith('/checkout/') || secondaryLocal.startsWith('/en/checkout/')
+    ? `${secondaryLocal}${secondaryLocal.includes('?') ? '&' : '?'}promo=BETA3MOIS`
+    : secondaryLocal;
 
 const variants = {
   primary: 'bg-gradient-to-br from-bleu-signature via-bleu-lecture to-indigo',

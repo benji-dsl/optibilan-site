@@ -11,7 +11,7 @@ import { localizePath } from '@/i18n/config';
 const lp = (href: string) => localizePath(href, 'en');
 
 const pageTitle = 'Software for doctors: check-ins and biomarkers';
-const pageDescription = 'The health-tracking software for doctors: check-ins, 130+ biomarkers, habits, inter-professional coordination and permissions. 30-day free trial.';
+const pageDescription = 'The health-tracking software for doctors: check-ins, 130+ biomarkers, habits, inter-professional coordination and permissions. Launch offer: 3 months free with code BETA3MOIS on monthly plans.';
 
 const eduOrgJsonLd = {
   '@context': 'https://schema.org',
@@ -161,7 +161,7 @@ at the heart of your practice."
             { href: '/product/check-ins/', icon: 'chart', title: 'Check-ins & Progress', desc: 'Long check-ins, templates, tracking over time', color: 'bordeaux' },
             { href: '/product/engagement/', icon: 'users', title: 'Gamification & Habits', desc: 'Habits, journal, AI alerts, adherence', color: 'indigo' },
             { href: '/product/nutrition/', icon: 'document', title: 'Nutrition & Plans', desc: 'Templates, shopping lists, supplements', color: 'bleu-ardoise' },
-            { href: '/product/white-label/', icon: 'shield', title: 'White Label', desc: 'Your logo, your colors, your domain', color: 'bordeaux' },
+            { href: '/product/white-label/', icon: 'shield', title: 'White Label', desc: 'Your logo, your colors, your emails', color: 'bordeaux' },
             { href: '/product/integrations/', icon: 'code', title: 'API & Integrations', desc: 'Webhooks, n8n, Notion sync, ICS calendar', color: 'bleu-ardoise' },
           ].map(mod => (
             <a href={lp(mod.href)} class="card-hover p-6 text-center group" style={`--mod-color: var(--color-${mod.color})`}>
