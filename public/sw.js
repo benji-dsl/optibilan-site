@@ -1,8 +1,8 @@
 // Service Worker for Optibilan
-const CACHE_NAME = 'optibilan-v2';
+const CACHE_NAME = 'optibilan-v3';
 const STATIC_ASSETS = [
   '/',
-  '/favicon.svg',
+  '/optibilan-favicon.svg',
   '/manifest.webmanifest',
   '/icon-192.png',
   '/icon-512.png',
@@ -11,8 +11,14 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  // Un fichier absent ne doit jamais faire échouer l'installation du service
+  // worker : on met en cache chaque ressource séparément, et on ignore les échecs.
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        STATIC_ASSETS.map((asset) => cache.add(asset).catch(() => undefined))
+      )
+    )
   );
   self.skipWaiting();
 });
