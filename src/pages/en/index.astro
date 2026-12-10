@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { PROOF_VERIFIED } from '@/config/proof';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Hero from '../../components/Hero.astro';
@@ -240,7 +241,8 @@ Coach more people, more easily."
     <TrustBar />
 
     <!-- 2. SOCIAL PROOF -->
-    <section class="section bg-blanc" aria-labelledby="social-proof-title">
+    {PROOF_VERIFIED && (
+      <section class="section bg-blanc" aria-labelledby="social-proof-title">
       <div class="container">
         <header class="text-center max-w-3xl mx-auto mb-12">
           <h2 id="social-proof-title" class="font-display text-2xl md:text-3xl font-bold text-encre mb-3">
@@ -273,6 +275,8 @@ Coach more people, more easily."
         </div>
       </div>
     </section>
+    )}
+
 
     <!-- 3. BEFORE / WITH -->
     <section class="section bg-encre text-white" aria-labelledby="avant-apres-title">
@@ -437,7 +441,8 @@ Coach more people, more easily."
     </section>
 
     <!-- 8. TESTIMONIALS -->
-    <section class="section bg-papier" aria-labelledby="testimonials-title">
+    {PROOF_VERIFIED && (
+      <section class="section bg-papier" aria-labelledby="testimonials-title">
       <div class="container">
         <header class="text-center max-w-3xl mx-auto mb-16">
           <h2 id="testimonials-title" class="font-display text-3xl md:text-4xl font-bold text-encre mb-4">
@@ -471,6 +476,8 @@ Coach more people, more easily."
         </div>
       </div>
     </section>
+    )}
+
 
     <!-- Final CTA -->
     <CTA

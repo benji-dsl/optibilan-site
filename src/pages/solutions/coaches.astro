@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { PROOF_VERIFIED } from '@/config/proof';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Hero from '../../components/Hero.astro';
@@ -120,7 +121,8 @@ Plus de temps à coacher."
           ))}
         </div>
 
-        <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bleu-signature/5 via-papier to-bleu-lecture/5 border border-encre/10 mb-16">
+        {PROOF_VERIFIED && (
+          <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bleu-signature/5 via-papier to-bleu-lecture/5 border border-encre/10 mb-16">
           <h3 class="font-display text-xl md:text-2xl font-bold text-encre mb-4">Témoignage coach</h3>
           <blockquote class="text-encre/70 leading-relaxed mb-4 italic max-w-2xl">
             "La bibliothèque d'exercices (200+ avec vidéos) et les programmes types m'ont fait gagner 10h/semaine. Les personnes que j'accompagne valident leurs séances sur l'app, je vois leur progression en temps réel. La rétention à 6 mois est passée de 65% à 89%. J'ai pu passer de 30 à 120 personnes suivies sans embaucher."
@@ -133,6 +135,8 @@ Plus de temps à coacher."
             </div>
           </footer>
         </div>
+        )}
+
 
         <h3 class="font-display text-2xl font-bold text-encre mb-8">Modules clés pour le coach sportif</h3>
 

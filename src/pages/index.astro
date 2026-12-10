@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { PROOF_VERIFIED } from '@/config/proof';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
@@ -250,7 +251,8 @@ Accompagnez plus de personnes, plus facilement."
     <TrustBar />
 
     <!-- 2. PREUVE SOCIALE IMMÉDIATE -->
-    <section class="section bg-blanc" aria-labelledby="social-proof-title">
+    {PROOF_VERIFIED && (
+      <section class="section bg-blanc" aria-labelledby="social-proof-title">
       <div class="container">
         <header class="text-center max-w-3xl mx-auto mb-12">
           <h2 id="social-proof-title" class="font-display text-2xl md:text-3xl font-bold text-encre mb-3">
@@ -283,6 +285,8 @@ Accompagnez plus de personnes, plus facilement."
         </div>
       </div>
     </section>
+    )}
+
 
     <!-- 3. AVANT / AVEC OPTIBILAN (moved up) -->
     <section class="section bg-encre text-white" aria-labelledby="avant-apres-title">
@@ -447,7 +451,8 @@ Accompagnez plus de personnes, plus facilement."
     </section>
 
     <!-- 7. TÉMOIGNAGES -->
-    <section class="section bg-papier" aria-labelledby="testimonials-title">
+    {PROOF_VERIFIED && (
+      <section class="section bg-papier" aria-labelledby="testimonials-title">
       <div class="container">
         <header class="text-center max-w-3xl mx-auto mb-16">
           <h2 id="testimonials-title" class="font-display text-3xl md:text-4xl font-bold text-encre mb-4">
@@ -481,6 +486,8 @@ Accompagnez plus de personnes, plus facilement."
         </div>
       </div>
     </section>
+    )}
+
 
     <!-- Final CTA -->
     <CTA

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { PROOF_VERIFIED } from '@/config/proof';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Hero from '../../components/Hero.astro';
@@ -135,7 +136,8 @@ au cœur de votre pratique."
           ))}
         </div>
 
-        <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bleu-lecture/5 via-papier to-bordeaux/5 border border-encre/10 mb-16">
+{PROOF_VERIFIED && (
+          <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bleu-lecture/5 via-papier to-bordeaux/5 border border-encre/10 mb-16">
           <h3 class="font-display text-xl md:text-2xl font-bold text-encre mb-4">Retour d'expérience médecin de ville</h3>
           <blockquote class="text-encre/70 leading-relaxed mb-4 italic max-w-2xl">
             "Le suivi entre deux consultations était le point faible de ma pratique préventive : des bilans papiers rangés dans un classeur. Optibilan structure tout - biomarqueurs, habitudes, nutrition - et je peux partager le parcours avec les autres praticiens dans un cadre cloisonné. Mes patients sont acteurs de leur prévention, pas spectateurs."
@@ -148,6 +150,8 @@ au cœur de votre pratique."
             </div>
           </footer>
         </div>
+        )}
+
 
         <h3 class="font-display text-2xl font-bold text-encre mb-8">Modules clés pour le médecin, pro de santé</h3>
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { PROOF_VERIFIED } from '@/config/proof';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
@@ -125,7 +126,8 @@ in a single record."
           ))}
         </div>
 
-        <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bleu-lecture/5 via-papier to-bleu-clair/5 border border-encre/10 mb-16">
+{PROOF_VERIFIED && (
+          <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bleu-lecture/5 via-papier to-bleu-clair/5 border border-encre/10 mb-16">
           <h3 class="font-display text-xl md:text-2xl font-bold text-encre mb-4">Nutritionist feedback</h3>
           <blockquote class="text-encre/70 leading-relaxed mb-4 italic max-w-2xl">
             "The nutrition templates (fat loss, longevity, condition) and the automated shopping lists changed my practice. My patients get their full plan plus shopping list in 1 click. AI pre-fills the macros according to the goals. The GDPR export is a real plus for compliance. I added the mental preparation module for my patients with eating disorders, and the data segregation is perfect: my sports coach sees nothing. I could not work without it."
@@ -138,6 +140,8 @@ in a single record."
             </div>
           </footer>
         </div>
+        )}
+
 
         <h3 class="font-display text-2xl font-bold text-encre mb-8">Key modules for nutrition</h3>
 

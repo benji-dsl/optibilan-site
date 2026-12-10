@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { PROOF_VERIFIED } from '@/config/proof';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import Hero from '@/components/Hero.astro';
@@ -124,7 +125,8 @@ One single view of the client."
           ))}
         </div>
 
-        <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bordeaux/5 via-papier to-rose-bordeaux/5 border border-encre/10 mb-16">
+{PROOF_VERIFIED && (
+          <div class="p-6 md:p-8 rounded-xl bg-gradient-to-br from-bordeaux/5 via-papier to-rose-bordeaux/5 border border-encre/10 mb-16">
           <h3 class="font-display text-xl md:text-2xl font-bold text-encre mb-4">Feedback from a practice</h3>
           <blockquote class="text-encre/70 leading-relaxed mb-4 italic max-w-2xl">
             "I launched my signature program at €1,800 a month thanks to full white label: emails @ma-methode.fr, an AI assistant called 'Julie', 'member' wording. My members never see Optibilan. The integrations let me plug in Notion (CRM), Slack (team alerts) and Stripe (automatic billing). In 6 months: 45 members at €1,800 = €81k MRR, solo. Technical support answers in under 2h. It is an OS, not a SaaS."
@@ -137,6 +139,8 @@ One single view of the client."
             </div>
           </footer>
         </div>
+        )}
+
 
         <h3 class="font-display text-2xl font-bold text-encre mb-8">Key modules for practices</h3>
 
