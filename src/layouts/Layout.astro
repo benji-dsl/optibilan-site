@@ -80,7 +80,6 @@ const toJsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 // GA4 Measurement ID - replace with actual ID when available
 const GA4_ID = resolveGa4Id(import.meta.env.PUBLIC_GA4_ID);
 // PostHog - replace with actual key when available
-const POSTHOG_KEY = (import.meta.env.PUBLIC_POSTHOG_KEY || '').trim();
 
 import '../styles/global.css';
 ---
@@ -163,15 +162,6 @@ import '../styles/global.css';
 
     {jsonLd && <script type="application/ld+json" set:html={toJsonLd(jsonLd)}></script>}
 
-    {POSTHOG_KEY !== 'phc_XXXXXXXXXX' && (
-    <>
-    <!-- PostHog -->
-    <script is:inline>
-      !function(){var t=document.createElement("script");t.async=!0,t.src="https://eu.i.posthog.com/static/array.js",document.head.appendChild(t)}();
-      window.posthog=window.posthog||[];window.posthog.push(["init",POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",capture_pageview:true,capture_pageleave:true,persist:true,disable_session_recording:false,property_allowlist:["$current_url","$host","$pathname","$referrer","$browser","$os","$device_type"]}]);
-    </script>
-    </>
-    )}
 
     <script>
       if ('serviceWorker' in navigator) {

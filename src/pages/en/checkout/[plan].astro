@@ -355,6 +355,7 @@ const breadcrumbJsonLd = {
   plan: (selectedPlan || '').toLowerCase(),
   priceMonthly: planDetails?.priceMonthly ?? 0,
   priceYearly: planDetails?.priceYearly ?? 0,
+  initialBilling: initialBilling,
 }}>
   const TRIAL_DAYS = 30;
   const $ = (id) => document.getElementById(id);
