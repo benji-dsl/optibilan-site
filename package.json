@@ -16,7 +16,8 @@
     "export:blog-en": "node scripts/export-blog-en-source.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "verify": "npm run build && npm run check:i18n && npm run audit:seo",
-    "smoke:analytics": "node scripts/smoke-analytics.mjs"
+    "smoke:analytics": "node scripts/smoke-analytics.mjs",
+    "check:tls": "node scripts/check-tls.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
