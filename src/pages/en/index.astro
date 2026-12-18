@@ -240,6 +240,28 @@ Coach more people, more easily."
 
     <TrustBar />
 
+    <!-- Sample follow-up, no signup -->
+    <section class="py-10 md:py-12 bg-papier border-y border-encre/10" aria-labelledby="sample-title">
+      <div class="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div>
+          <h2 id="sample-title" class="font-display text-xl md:text-2xl font-bold text-encre mb-1">
+            Want to see what a follow-up looks like?
+          </h2>
+          <p class="text-encre/60 text-sm md:text-base">
+            No account, no signup: ask for one and we will send it by email.
+          </p>
+        </div>
+        <a
+          href="mailto:contact@optibilan.com?subject=Sample%20follow-up%20-%20Optibilan&body=Hello%2C%0A%0AI%20would%20like%20to%20receive%20a%20sample%20follow-up.%0A%0AThank%20you."
+          class="btn btn-solid shrink-0 inline-flex items-center gap-2"
+          data-track="home_sample_request"
+        >
+          Ask for a sample follow-up
+          <Icon name="arrowRight" class="w-5 h-5" />
+        </a>
+      </div>
+    </section>
+
     <!-- 2. SOCIAL PROOF -->
     {PROOF_VERIFIED && (
       <section class="section bg-blanc" aria-labelledby="social-proof-title">

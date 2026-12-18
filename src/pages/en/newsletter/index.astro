@@ -69,8 +69,12 @@ for health professionals"
             <button type="submit" class="btn-demo w-full sm:w-auto mx-auto block" data-track="newsletter_submit">
               Subscribe for free
             </button>
-            <p class="text-xs text-encre/50 text-center">Free, no commitment. One email a week.</p>
+            <p class="text-xs text-encre/50 text-center">Free, no commitment. One email a week. If the signup does not go through, write to <a href="mailto:contact@optibilan.com" class="underline hover:text-bleu-signature">contact@optibilan.com</a>.</p>
             <p id="newsletter-feedback" class="text-center text-sm font-medium hidden" role="status"></p>
+            <div id="newsletter-fallback" class="hidden rounded-xl border border-bordeaux/30 bg-rose-bordeaux/40 p-4 text-center text-sm text-encre">
+              <p class="mb-3">Automatic signup did not go through. Your address is kept above: send it to <a href="mailto:contact@optibilan.com" class="font-semibold underline">contact@optibilan.com</a>.</p>
+              <a id="newsletter-fallback-link" href="mailto:contact@optibilan.com" class="btn btn-bordeaux text-sm px-5 py-2.5">Request signup by email</a>
+            </div>
           </form>
         </div>
       </div>
@@ -83,6 +87,24 @@ for health professionals"
 <script is:inline>
   const form = document.getElementById('newsletter-form');
   const feedback = document.getElementById('newsletter-feedback');
+  const fallback = document.getElementById('newsletter-fallback');
+  const fallbackLink = document.getElementById('newsletter-fallback-link');
+
+  function mailtoHref() {
+    const email = (document.getElementById('email')?.value || '').trim();
+    const subject = `[Newsletter] ${email}`.trim();
+    const body = `Hello,\n\nI would like to subscribe to the Optibilan newsletter.\nEmail: ${email}\n`;
+    return 'mailto:contact@optibilan.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function showFallback() {
+    if (fallbackLink) fallbackLink.href = mailtoHref();
+    fallback?.classList.remove('hidden');
+    feedback.textContent = 'Automatic signup did not go through. Your address is kept: write to contact@optibilan.com.';
+    feedback.classList.remove('text-emerald-600');
+    feedback.classList.add('text-red-600');
+    feedback.classList.remove('hidden');
+  }
 
   async function submitNewsletter(e) {
     e.preventDefault();
@@ -92,6 +114,7 @@ for health professionals"
     const originalLabel = submitBtn ? submitBtn.textContent : '';
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Subscribing...'; }
     feedback.classList.add('hidden');
+    fallback?.classList.add('hidden');
 
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
@@ -103,16 +126,10 @@ for health professionals"
         feedback.classList.remove('hidden');
         form.reset();
       } else {
-        feedback.textContent = data.error || 'Something went wrong. Please try again or email us at contact@optibilan.com.';
-        feedback.classList.remove('text-emerald-600');
-        feedback.classList.add('text-red-600');
-        feedback.classList.remove('hidden');
+        showFallback();
       }
     } catch (err) {
-      feedback.textContent = 'Something went wrong. Please try again or email us at contact@optibilan.com.';
-      feedback.classList.remove('text-emerald-600');
-      feedback.classList.add('text-red-600');
-      feedback.classList.remove('hidden');
+      showFallback();
     } finally {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalLabel; }
     }

@@ -128,8 +128,12 @@ const contactJsonLd = {
             <button type="submit" class="btn-demo w-full sm:w-auto mx-auto block" data-track="contact_submit">
               Envoyer le message
             </button>
-            <p class="text-xs text-encre/50 text-center">Réponse sous 4h ouvrées.</p>
+            <p class="text-xs text-encre/50 text-center">Réponse sous 4h ouvrées. Vous pouvez aussi écrire directement à <a href="mailto:contact@optibilan.com" class="underline hover:text-bleu-signature">contact@optibilan.com</a>.</p>
             <p id="contact-feedback" class="text-center text-sm font-medium hidden" role="status"></p>
+            <div id="contact-fallback" class="hidden rounded-xl border border-bordeaux/30 bg-rose-bordeaux/40 p-4 text-center text-sm text-encre">
+              <p class="mb-3">L'envoi automatique n'a pas abouti. Votre message est conservé ci-dessus : envoyez-le tel quel à <a href="mailto:contact@optibilan.com" class="font-semibold underline">contact@optibilan.com</a>.</p>
+              <a id="contact-fallback-link" href="mailto:contact@optibilan.com" class="btn btn-bordeaux text-sm px-5 py-2.5">Envoyer depuis ma messagerie</a>
+            </div>
           </form>
         </div>
       </div>
@@ -142,6 +146,32 @@ const contactJsonLd = {
 <script is:inline>
   const form = document.getElementById('contact-form');
   const feedback = document.getElementById('contact-feedback');
+  const fallback = document.getElementById('contact-fallback');
+  const fallbackLink = document.getElementById('contact-fallback-link');
+
+  function mailtoHref() {
+    const get = (id) => (document.getElementById(id)?.value || '').trim();
+    const subject = `[Contact] ${get('subject') || 'Demande'} - ${get('firstName')} ${get('lastName')}`.trim();
+    const body = [
+      `Prénom : ${get('firstName')}`,
+      `Nom : ${get('lastName')}`,
+      `Email : ${get('email')}`,
+      `Cabinet : ${get('cabinet') || 'Non renseigné'}`,
+      `Sujet : ${get('subject') || 'Non renseigné'}`,
+      '',
+      get('message'),
+    ].join('\n');
+    return 'mailto:contact@optibilan.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function showFallback() {
+    if (fallbackLink) fallbackLink.href = mailtoHref();
+    fallback?.classList.remove('hidden');
+    feedback.textContent = "L'envoi automatique n'a pas abouti. Votre message est conservé : envoyez-le directement à contact@optibilan.com.";
+    feedback.classList.remove('text-emerald-600');
+    feedback.classList.add('text-red-600');
+    feedback.classList.remove('hidden');
+  }
 
   async function submitContact(e) {
     e.preventDefault();
@@ -151,6 +181,7 @@ const contactJsonLd = {
     const originalLabel = submitBtn ? submitBtn.textContent : '';
     if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Envoi...'; }
     feedback.classList.add('hidden');
+    fallback?.classList.add('hidden');
 
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
@@ -162,16 +193,10 @@ const contactJsonLd = {
         feedback.classList.remove('hidden');
         form.reset();
       } else {
-        feedback.textContent = data.error || 'Une erreur est survenue. Réessayez ou écrivez-nous directement à contact@optibilan.com.';
-        feedback.classList.remove('text-emerald-600');
-        feedback.classList.add('text-red-600');
-        feedback.classList.remove('hidden');
+        showFallback();
       }
     } catch (err) {
-      feedback.textContent = 'Une erreur est survenue. Réessayez ou écrivez-nous directement à contact@optibilan.com.';
-      feedback.classList.remove('text-emerald-600');
-      feedback.classList.add('text-red-600');
-      feedback.classList.remove('hidden');
+      showFallback();
     } finally {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalLabel; }
     }

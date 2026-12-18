@@ -250,6 +250,28 @@ Accompagnez plus de personnes, plus facilement."
 
     <TrustBar />
 
+    <!-- Exemple de suivi, sans inscription -->
+    <section class="py-10 md:py-12 bg-papier border-y border-encre/10" aria-labelledby="sample-title">
+      <div class="container flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div>
+          <h2 id="sample-title" class="font-display text-xl md:text-2xl font-bold text-encre mb-1">
+            Envie de voir un exemple de suivi ?
+          </h2>
+          <p class="text-encre/60 text-sm md:text-base">
+            Sans compte ni inscription : demandez-le, nous vous l'envoyons par email.
+          </p>
+        </div>
+        <a
+          href="mailto:contact@optibilan.com?subject=Exemple%20de%20suivi%20-%20Optibilan&body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20exemple%20de%20suivi%20Optibilan.%0A%0AMerci."
+          class="btn btn-solid shrink-0 inline-flex items-center gap-2"
+          data-track="home_sample_request"
+        >
+          Demander un exemple de suivi
+          <Icon name="arrowRight" class="w-5 h-5" />
+        </a>
+      </div>
+    </section>
+
     <!-- 2. PREUVE SOCIALE IMMÉDIATE -->
     {PROOF_VERIFIED && (
       <section class="section bg-blanc" aria-labelledby="social-proof-title">
